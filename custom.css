@@ -93,6 +93,7 @@
 
 /* Display sidemenu on low resolution devices */
 @import url("css/sidemenu.css") (max-width: 979px);
+@import url("css/tap-areas.css") (pointer: coarse);
 
 /* ionicons */
 @import url("css/ionicons.min.css");

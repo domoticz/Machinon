@@ -50,6 +50,24 @@
     scrollbar-width: thin;
     scrollbar-color: var(--dz-accent-color) var(--dz-body-bg);
     padding-bottom: 4px; /* keeps the 4px scrollbar off the tab labels */
+    /* The selected tab scrolls into view clear of the fade below. */
+    scroll-padding-inline: 32px;
+}
+
+/* A strip that continues past its edge fades out on that side. The classes come
+   from dzHubTabsFade (src/js/theme-hub.js). */
+.dz-hub-tabs.has-more-left {
+    --dz-hub-fade-left: 32px;
+}
+
+.dz-hub-tabs.has-more-right {
+    --dz-hub-fade-right: 32px;
+}
+
+.dz-hub-tabs.has-more-left,
+.dz-hub-tabs.has-more-right {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--dz-hub-fade-left, 0px), #000 calc(100% - var(--dz-hub-fade-right, 0px)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--dz-hub-fade-left, 0px), #000 calc(100% - var(--dz-hub-fade-right, 0px)), transparent);
 }
 
 .dz-hub-tabs::-webkit-scrollbar {

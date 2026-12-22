@@ -174,6 +174,20 @@ function dzHubSyncMenuActive() {
     });
 }
 
+/* Marks the side(s) on which the tab strip continues, for the fade in
+   css/theme-hub.css: on a phone most tabs are off-screen, and a touch browser
+   shows no scrollbar until the strip is already moving. The observer covers the
+   first layout (the strip is built detached), rotation and resizing. */
+function dzHubTabsFade(tabs) {
+    function update() {
+        var left = tabs.scrollLeft;
+        tabs.classList.toggle("has-more-left", left > 1);
+        tabs.classList.toggle("has-more-right", left + tabs.clientWidth < tabs.scrollWidth - 1);
+    }
+    tabs.addEventListener("scroll", update, { passive: true });
+    if (typeof ResizeObserver === "function") new ResizeObserver(update).observe(tabs);
+}
+
 /* Build the hub shell from THEME_MANIFEST: an underlined-tab bar (one tab per
    group) and a panel holding one .dz-hub-section[data-group] per group.
 
@@ -222,6 +236,8 @@ function dzBuildThemeHub(routeHost) {
         next.click();
         next.focus();
     });
+
+    dzHubTabsFade(tabs);
 
     var panel = document.createElement("div");
     panel.className = "dz-hub-panel";

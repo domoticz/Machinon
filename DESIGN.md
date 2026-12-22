@@ -2084,6 +2084,8 @@ contract.
 
 **Sub-tabs / Nav-tabs**: underline style. Inactive: transparent bottom border. Active/hover: `2px solid var(--dz-accent-color)` bottom border, blue text color. No background change. Watch-only: a settled recipe; see [Menus > Watch-Only](#watch-only-sub-tabs-s6).
 
+**Touch areas** (`css/tap-areas.css`, `pointer: coarse` only): a control drawn smaller than a finger gets an invisible, absolutely positioned pseudo-element of `--dz-tap-size` (44px), or as much of that as its neighbours leave. The drawn size, margins and layout never change; where two controls are neighbours each takes half of the gap.
+
 **Mobile hamburger** (max-width: 979px): fixed-position 25x25px toggle. Three 4px bars animate to X via `rotate(135deg)` / `rotate(-135deg)` transforms, `0.2s ease-in-out`. Gets blue background pill with `{rounded.container}` bottom corners after 50px scroll. The open-state ("X") bars read `var(--dz-body-text)`, not the closed hamburger's own `#fff`, because the mobile flyout panel behind them is opaque; see [Menus](#menus).
 
 ### Charts (Highcharts)
@@ -2476,6 +2478,8 @@ the bar scrolls horizontally INSIDE its own box (`overflow-x: auto`, a themed th
 instead of wrapping or widening the page, so opening the hub never triggers page-level
 horizontal scroll at any width, and every one of the nine tabs stays reachable by scrolling the
 bar itself.
+A side on which the strip continues fades out over 32px (`dzHubTabsFade`,
+`src/js/theme-hub.js`), because a touch browser shows no scrollbar at rest.
 
 **Instant apply.** Every setting change applies live and persists immediately; there is no Save
 button. A `reloadOnDisable` row surfaces a disclosure note only once its live disable actually

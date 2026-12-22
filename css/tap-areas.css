@@ -1,0 +1,115 @@
+/**** ./tap-areas.css ***/
+/* Finger-sized hit areas for the controls that are drawn smaller than one.
+   Loaded for touch screens only (custom.css, pointer: coarse).
+
+   Every rule here is an invisible, absolutely positioned pseudo-element: a tap
+   on it is a tap on its control, and it takes no space, so the packed phone
+   layout stays exactly as drawn. Keep it that way: no padding, margin or size
+   on the controls themselves. Chrome on Android also moves a tap to a clickable
+   element whose DRAWN box is under the finger, so the outer few pixels of an
+   area can still go to a close neighbour. An area may only grow over ground that nothing
+   else listens on; where two controls are neighbours it stops halfway. */
+:root {
+    --dz-tap-size: 44px;
+}
+
+/* On the middle bar: :before and :after are the other two bars. The offsets are
+   against the button (position: fixed), not the bar. It stops at the header's
+   lower edge, where the toast stack starts. */
+button.menu-toggle span::after {
+    content: "";
+    position: absolute;
+    inset: 0 -5px -5px -10px;
+}
+
+/* The badge is outermost, so its area runs to the screen edge; toward the
+   magnifier each takes half of the 10px between them. */
+#dz-problem-badge::before {
+    content: "";
+    position: absolute;
+    inset: -5px calc(-1 * var(--dz-card-space-lg)) -9px -5px;
+}
+
+@media (max-width: 767px) {
+    /* Collapsed magnifier only. Open, the field is a wide pill of its own and
+       its text has to stay tappable up to the glyph. */
+    #search:not(.readonly):not(:focus-within) .jsTbSearch::after {
+        content: "";
+        position: absolute;
+        inset: -5px -5px -9px -16px;
+    }
+}
+
+/* The area is drawn on the label, which already owns the click. */
+.switch::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -12px;
+    right: -12px;
+    height: var(--dz-tap-size);
+    transform: translateY(-50%);
+}
+
+.options-cell {
+    position: relative;
+}
+
+.options-cell::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(-1 * var(--dz-card-space-lg));
+    width: var(--dz-tap-size);
+    height: var(--dz-tap-size);
+    transform: translateY(-50%);
+}
+
+.dz-toast-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--dz-tap-size);
+    height: var(--dz-tap-size);
+    transform: translate(-50%, -50%);
+}
+
+.dz-toast-action,
+.dz-toast-show-devices {
+    position: relative;
+}
+
+.dz-toast-action::after,
+.dz-toast-show-devices::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: var(--dz-tap-size);
+    transform: translateY(-50%);
+}
+
+/* The panel scrolls, so it clips at its own edge, where the checkboxes stand.
+   Margin and padding cancel out: the edge moves, the content does not. */
+.dz-hub-panel {
+    margin-left: -8px;
+    padding-left: 8px;
+}
+
+/* An input takes no pseudo-element, so the label of a checkbox row reaches back
+   over the checkbox beside it. */
+.dz-hub-row:not(.dz-hub-row-input) .dz-hub-label {
+    position: relative;
+}
+
+.dz-hub-row:not(.dz-hub-row-input) .dz-hub-label::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--dz-tap-size));
+    right: 0;
+    height: var(--dz-tap-size);
+    transform: translateY(-50%);
+}
