@@ -4,6 +4,8 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-12-22
+
 - On a phone or tablet, scrolling with your finger on a dimmer or blinds slider now just scrolls the page instead of changing the level; tap the slider or drag it sideways to set it
 - On touch screens, small controls are easier to hit: the menu button, search, the problem badge, the switch toggles, the three-dot menu on a card, the close button and links of messages, and the checkboxes in the Theme Hub all respond to a finger-sized area, while everything looks the same (#225)
 - On a phone, the tabs in the Theme Hub fade out at the edge when there are more to swipe to (#225)
