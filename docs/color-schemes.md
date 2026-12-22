@@ -283,11 +283,10 @@ interface:
 | Secondary Text | Text that's meant to read as less prominent, such as labels and timestamps. |
 | Disabled | Controls and text in a disabled or unavailable state. |
 
-Click any swatch to change it. Alongside your browser's own color picker, Machinon offers a
-color wheel and a box for typing a hex value directly, useful if you already know the exact
-color you want or your browser's built-in picker is a limited one. The same wheel and hex box
-are also available in the wizard's color step. Changes apply immediately, so you can see the
-result as you go.
+Click or tap a swatch to open the color panel below it. Pick the color on the wheel, make it
+lighter or darker with the **Brightness** slider, or type a hex value if you already know the
+exact color you want. The new color is applied and saved when you let go. Tap the swatch again,
+or the "x", to close the panel. The wizard's color step uses the same panel.
 
 #### Saving a custom palette as a preset
 

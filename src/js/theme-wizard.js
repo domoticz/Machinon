@@ -212,20 +212,12 @@ function dzWizardMockup(colors, label) {
 }
 
 /* One colour field, via the shared factory dzBuildColorField
-   (src/js/theme-hub.js - loaded before this file, THEME_MODULES in
-   custom.js): the hub's .dz-hub-swatch label/geometry plus the wheel + hex
-   disclosure, so the wizard and the hub's 7-swatch editor share one
-   implementation rather than drifting. `anchor` is the swatches row
-   (`.dz-wizard-swatches`) the wheel/hex panel is inserted after when opened.
-   `onChange` is called here, never bound directly to theme.color_scheme:
-   the wizard must not touch live theme state before Save, so the caller
-   (dzWizardStepColours) only ever updates DZ_WIZARD's own local state. The
-   native input keeps firing "input" (continuous), not "change" - see
-   dzWizardRefreshPreviews for why a full re-render on every event would
-   fight the native colour picker mid-drag. */
+   (src/js/color-field.js). `anchor` is the swatches row the colour panel opens
+   after. `live`: onChange only updates DZ_WIZARD's own state and the previews,
+   so it can follow a drag step by step. */
 function dzWizardSwatch(label, value, onChange, anchor) {
     var built = dzBuildColorField(label, value, onChange, {
-        nativeEvent: "input",
+        live: true,
         disclosureAnchor: anchor
     });
     return built.wrap;
@@ -243,20 +235,10 @@ function dzWizardPreviewRow(host, pair) {
     row.appendChild(dzWizardMockup(pair.dark, dzT("hub.schemes.dark")));
 }
 
-/* Repaint the step-1 preview miniatures in place, WITHOUT touching the
-   swatch inputs above them. This exists because a type=color input fires
-   `input` continuously while the user drags inside the OS colour picker,
-   and dzWizardRender() starts with `dialog.textContent = ""`: rebuilding the
-   whole dialog on every `input` would destroy and recreate the very
-   <input type=color> element the native picker is anchored to mid-drag,
-   which can close or stall it in some browsers. That is exactly why the
-   hub's own swatch (dzHubBuildColorSwatch, src/js/theme-hub.js) binds
-   `change`, not `input` - it can afford a full re-render because it only
-   fires once, on commit. The wizard cannot copy that: the whole point of
-   this preview is that it updates WHILE you choose, so it needs `input`,
-   which means it must never re-render. Structural changes (the grey-tint
-   checkbox, selecting a look, moving between steps) are not driven by a
-   picker drag and still go through the normal dzWizardRender() path. */
+/* Repaint the step-1 preview miniatures in place. A colour field reports every
+   step of a drag, and dzWizardRender() empties the dialog, which would remove
+   the wheel or slider under the user's finger. Changes that are not a drag (the
+   grey-tint checkbox, a look, another step) go through dzWizardRender(). */
 function dzWizardRefreshPreviews(host) {
     var row = host.querySelector(".dz-wizard-previews");
     if (!row) { return; }
@@ -274,9 +256,7 @@ function dzWizardStepColours(host) {
        the seven swatches sitting directly behind this dialog in the Colors
        group. No wizard-specific colour input exists. */
     var swatches = dzWizardEl("div", "dz-hub-swatches dz-wizard-swatches", host);
-    /* Both swatches update ONLY the preview row, not dzWizardRender() - see
-       the comment on dzWizardRefreshPreviews for why a full re-render here
-       would fight the native colour picker mid-drag. */
+    /* Preview row only, never dzWizardRender(): see dzWizardRefreshPreviews. */
     swatches.appendChild(dzWizardSwatch(dzT("hub.wizard.accent_label"), DZ_WIZARD.accent, function (value) {
         /* DZ_WIZARD can go null between this callback being wired and it
            firing: pressing Escape while dragging the wheel closes the

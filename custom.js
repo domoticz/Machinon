@@ -203,6 +203,7 @@ var THEME_MODULES = [
     "src/js/search.js",
     "src/js/page.js",
     "src/js/theme-hub-previews.js",
+    "src/js/color-field.js",
     "src/js/theme-hub.js",
     "src/js/color-wheel.js",
     "src/js/theme-wizard.js",

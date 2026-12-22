@@ -7,6 +7,7 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 - On a phone or tablet, scrolling with your finger on a dimmer or blinds slider now just scrolls the page instead of changing the level; tap the slider or drag it sideways to set it
 - On touch screens, small controls are easier to hit: the menu button, search, the problem badge, the switch toggles, the three-dot menu on a card, the close button and links of messages, and the checkboxes in the Theme Hub all respond to a finger-sized area, while everything looks the same (#225)
 - On a phone, the tabs in the Theme Hub fade out at the edge when there are more to swipe to (#225)
+- Picking a theme colour is clearer: tapping a colour now opens Machinon's own colour wheel on every device, with a new brightness slider so you can also pick dark colours and greys, instead of your browser's picker, which on some Android phones offered only seven colours
 
 ## [2.12.0] - 2026-11-27
 
