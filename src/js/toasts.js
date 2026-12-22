@@ -632,6 +632,7 @@ function dzToastDrain() {
     while (dzToastQueue.length && dzToastVisible.length < dzToastMaxVisible()) {
         var entry = dzToastQueue.shift();
         var rec = dzToastShow(entry.ev);
+        entry.rec = rec;
         /* Carry over whatever this leader merged while it was still queued:
            dzToastShow only knows about entry.ev's own single device. */
         if (entry.total) {
@@ -700,11 +701,38 @@ function dzToast(ev) {
            ones. */
         var entry = dzToastQueuePush(ev);
         dzToastLogDecision(ev, "queued", entry.total);
-        return { close: function() { dzToastCancelQueued(entry); }, shown: true };
+        return {
+            close: function() { if (entry.rec) { dzToastRemove(entry.rec); } else { dzToastCancelQueued(entry); } },
+            update: function(title, lines) { return dzToastUpdate(entry.rec || entry, title, lines); },
+            shown: true
+        };
     }
     var rec = dzToastShow(ev);
     dzToastLogDecision(ev, "shown", rec.total);
-    return { close: function() { dzToastRemove(rec); }, shown: true };
+    return {
+        close: function() { dzToastRemove(rec); },
+        update: function(title, lines) { return dzToastUpdate(rec, title, lines); },
+        shown: true
+    };
+}
+
+/* New text in a toast that is already up (or still queued), with its time
+   starting over: for a caller whose message changes while the user reads it.
+   Closing and raising a new one makes the stack jump, because the old one stays
+   in it until its fade ends. Returns false when the toast is gone, and the
+   caller raises a new one. `lines` replaces the lines of a toast raised with
+   bodyLines; leave it out for one without a body. */
+function dzToastUpdate(rec, title, lines) {
+    if (rec.removed) return false;
+    rec.ev.title = title;
+    if (lines) rec.ev.bodyLines = lines;
+    if (rec.queued) return true;
+    rec.el.querySelector(".dz-toast-title").textContent = title;
+    if (lines) dzToastRenderBodyLines(rec.el.querySelector(".dz-toast-body"), lines);
+    dzToastStopTimer(rec);
+    rec.remaining = rec.base;
+    dzToastStartTimer(rec);
+    return true;
 }
 
 /* What the toast layer decided, and nothing about which device it concerned.

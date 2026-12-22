@@ -1351,7 +1351,7 @@ function dzHubBuildColorSwatch(field, anchor) {
         dzHubRepaintColors();
         // schemes.js warnIfContrastFails: the same WCAG gate the deleted
         // legacy Save handler ran, preserved.
-        warnIfContrastFails(theme.color_scheme, dzT("hub.schemes.wcag_what_custom"));
+        warnIfContrastFails(theme.color_scheme, dzT("toasts.hard_to_read"));
     }, {
         inputId: DZ_HUB_COLOR_INPUT_PREFIX + field.suffix,
         dataColorKey: field.suffix,

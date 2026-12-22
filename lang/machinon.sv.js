@@ -358,11 +358,9 @@ language = {
       note_single: "{name} har bara en version, så ljust och mörkt gäller inte. Välj ett annat tema för att använda dem.",
       note_override: "På den här enheten bytte du till {variant} med knappen.",
       clear_override: "Använd {mode} igen",
-      wcag_what_preset: "Förinställningen \"{name}\" sparades, men den",
-      wcag_what_custom: "Det egna färgschemat",
-      wcag_body: "text mot bakgrund {ratio}:1 (WCAG AA kräver 4.5)",
-      wcag_alt: "sekundär text {ratio}:1 (WCAG AA kräver 4.5)",
-      wcag_accent: "text mot accentfärg {ratio}:1 (kräver 3.0)"
+      wcag_body: "Text: kontrast {ratio}, minst 4.5",
+      wcag_alt: "Sekundär text: kontrast {ratio}, minst 4.5",
+      wcag_accent: "Text på knappar: kontrast {ratio}, minst 3.0"
     },
     wizard: {
       aria: "Skapa ett tema",
@@ -416,7 +414,8 @@ language = {
     notification: "Avisering",
     update_available: "Machinon version {version} är tillgänglig!",
     update_action: "Klicka här för att ladda ner",
-    wcag_fails: "{what} klarar inte WCAG-kontrasten: {failures}",
+    hard_to_read: "En del text är svår att läsa",
+    hard_to_read_preset: "Förinställningen \"{name}\" sparades, men en del text är svår att läsa",
     name_pipe: "Ett temanamn får inte innehålla tecknet |.",
     wizard_name_first: "Ge ditt tema ett namn först.",
     wizard_unreadable: "Den kombinationen gick inte att göra läsbar. Rapportera gärna detta.",

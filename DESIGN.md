@@ -2129,6 +2129,11 @@ notifications merge by content instead: the group key is the subject and text, s
 again within the coalescing window (`DZ_TOAST_COALESCE_MS`, 1.2 s) is dropped as a repeat, while a
 different message, or the same one later, gets its own toast.
 
+**Updating.** A message that changes while the user works (the contrast warning in the colour editor)
+is one toast whose text is replaced and whose time starts over, via `update(title, lines)` on the
+handle `dzToast()` returns, and it is closed when it no longer applies. Never close and re-raise: the old
+toast stays in the stack until its fade ends, so the new one jumps.
+
 **Surface.** Same floating-surface language as the card options flyout, setpoint popup and RGBW
 popup: `background: var(--dz-menu-bg)`, `color: var(--dz-menu-text)`, `border-radius: 6px`,
 `box-shadow: var(--dz-elev-overlay)`, no scrim. Title/body text stays on this one surface token

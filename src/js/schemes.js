@@ -195,11 +195,21 @@ function schemeContrastFailures(cs) {
     return fails;
 }
 
-function warnIfContrastFails(cs, what) {
+/* The one contrast warning on screen. The colour editor checks after every
+   change, so a new toast each time would bury the page under old verdicts. */
+var DZ_CONTRAST_WARNING = null;
+
+function warnIfContrastFails(cs, title) {
     var fails = schemeContrastFailures(cs);
-    if (fails.length && typeof generate_noty === "function") {
-        generate_noty('warning', dzT("toasts.wcag_fails", { what: what, failures: fails.join("; ") }), 8000);
+    if (!fails.length) {
+        if (DZ_CONTRAST_WARNING) { DZ_CONTRAST_WARNING.close(); }
+        DZ_CONTRAST_WARNING = null;
+        return fails;
     }
+    if (DZ_CONTRAST_WARNING && DZ_CONTRAST_WARNING.update(title, fails)) { return fails; }
+    DZ_CONTRAST_WARNING = dzToast({
+        type: "warning", title: title, bodyLines: fails, timeout: 8000, source: "theme"
+    });
     return fails;
 }
 
@@ -241,7 +251,7 @@ function saveCurrentColorsAsScheme(name) {
     persistSchemeChoice();
     renderSchemePicker();
     dzApplyColorMode();
-    warnIfContrastFails(theme.color_scheme, dzT("hub.schemes.wcag_what_preset", { name: name }));
+    warnIfContrastFails(theme.color_scheme, dzT("toasts.hard_to_read_preset", { name: name }));
 }
 
 /* A generated pair is one theme to the user (one picker card), so naming

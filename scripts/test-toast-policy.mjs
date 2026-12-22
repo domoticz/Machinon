@@ -1067,3 +1067,49 @@ test("a service without a notify function is left alone", () => {
     assert.equal(odd.notify, undefined);
     assert.ok(!h.root.classList.contains("dz-notify-hooked"));
 });
+
+test("updating a toast changes its text in place and restarts its time", () => {
+    const { dz: d, clock } = loadToastRuntime();
+    const handle = d.dzToast({ type: "warning", title: "one", timeout: 8000 });
+    clock.advance(7000);
+    assert.equal(handle.update("two"), true);
+    assert.equal(d.dzToastVisible.length, 1);
+    assert.equal(d.dzToastVisible[0].el.querySelector(".dz-toast-title").textContent, "two");
+    clock.advance(7000);
+    assert.equal(d.dzToastVisible.length, 1, "its eight seconds started over");
+    clock.advance(1500);
+    assert.equal(d.dzToastVisible.length, 0);
+    assert.equal(handle.update("three"), false, "a toast that is gone cannot be updated");
+});
+
+test("an update replaces the body lines too", () => {
+    const { dz: d } = loadToastRuntime();
+    const handle = d.dzToast({ type: "warning", title: "one", bodyLines: ["a", "b"], timeout: 8000 });
+    handle.update("one", ["c"]);
+    const lines = d.dzToastVisible[0].el.querySelector(".dz-toast-body").children;
+    assert.deepEqual(Array.from(lines, (l) => l.textContent), ["c"]);
+});
+
+test("an update does not restart the time of a toast the user is hovering", () => {
+    const { dz: d, clock } = loadToastRuntime();
+    const handle = d.dzToast({ type: "warning", title: "one", timeout: 8000 });
+    d.dzToastPause(d.dzToastVisible[0]);
+    handle.update("two");
+    clock.advance(20000);
+    assert.equal(d.dzToastVisible.length, 1);
+});
+
+test("a queued toast can be updated, and stays reachable once it is shown", () => {
+    const { dz: d, clock } = loadToastRuntime();
+    for (let i = 0; i < 4; i++) { d.dzToast({ type: "info", title: "core message " + i, timeout: 4000 }); }
+    const handle = d.dzToast({ type: "warning", title: "one", timeout: 8000 });
+    assert.equal(handle.update("two"), true);
+    clock.advance(4500);
+    assert.equal(d.dzToastVisible.length, 1);
+    const title = d.dzToastVisible[0].el.querySelector(".dz-toast-title");
+    assert.equal(title.textContent, "two");
+    handle.update("three");
+    assert.equal(title.textContent, "three");
+    handle.close();
+    assert.equal(d.dzToastVisible.length, 0);
+});
