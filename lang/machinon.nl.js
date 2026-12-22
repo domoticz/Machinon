@@ -361,11 +361,9 @@ language = {
       note_single: "{name} heeft maar één versie, dus licht en donker zijn niet van toepassing. Kies een ander thema om ze te gebruiken.",
       note_override: "Op dit apparaat ben je met de schakelaar naar {variant} gegaan.",
       clear_override: "Weer {mode} gebruiken",
-      wcag_what_preset: "Voorinstelling \"{name}\" opgeslagen, maar die",
-      wcag_what_custom: "Het eigen kleurenschema",
-      wcag_body: "tekst op achtergrond {ratio}:1 (WCAG AA vereist 4.5)",
-      wcag_alt: "secundaire tekst {ratio}:1 (WCAG AA vereist 4.5)",
-      wcag_accent: "tekst op accentkleur {ratio}:1 (vereist 3.0)"
+      wcag_body: "Tekst: contrast {ratio}, minimaal 4.5",
+      wcag_alt: "Secundaire tekst: contrast {ratio}, minimaal 4.5",
+      wcag_accent: "Tekst op knoppen: contrast {ratio}, minimaal 3.0"
     },
     wizard: {
       aria: "Een thema maken",
@@ -419,7 +417,8 @@ language = {
     notification: "Melding",
     update_available: "Machinon versie {version} is beschikbaar!",
     update_action: "Klik hier om te downloaden",
-    wcag_fails: "{what} haalt het WCAG-contrast niet: {failures}",
+    hard_to_read: "Sommige tekst is slecht leesbaar",
+    hard_to_read_preset: "Voorinstelling \"{name}\" opgeslagen, maar sommige tekst is slecht leesbaar",
     name_pipe: "Een themanaam mag het teken | niet bevatten.",
     wizard_name_first: "Geef je thema eerst een naam.",
     wizard_unreadable: "Deze combinatie kon niet leesbaar worden gemaakt. Meld dit alsjeblieft.",

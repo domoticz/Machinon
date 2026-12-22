@@ -360,11 +360,9 @@ language = {
       note_single: "{name} has a single version, so light and dark do not apply. Pick another theme to use them.",
       note_override: "On this device you switched to {variant} with the toggle.",
       clear_override: "Use {mode} again",
-      wcag_what_preset: "Preset \"{name}\" saved, but it",
-      wcag_what_custom: "The custom colour scheme",
-      wcag_body: "text on background {ratio}:1 (WCAG AA needs 4.5)",
-      wcag_alt: "secondary text {ratio}:1 (WCAG AA needs 4.5)",
-      wcag_accent: "text on accent {ratio}:1 (needs 3.0)"
+      wcag_body: "Text: contrast {ratio}, needs 4.5",
+      wcag_alt: "Secondary text: contrast {ratio}, needs 4.5",
+      wcag_accent: "Text on buttons: contrast {ratio}, needs 3.0"
     },
     wizard: {
       aria: "Create a theme",
@@ -418,7 +416,8 @@ language = {
     notification: "Notification",
     update_available: "Machinon version {version} is available!",
     update_action: "Click here to download",
-    wcag_fails: "{what} fails WCAG contrast: {failures}",
+    hard_to_read: "Some text is hard to read",
+    hard_to_read_preset: "Preset \"{name}\" saved, but some text is hard to read",
     name_pipe: "A theme name cannot contain the | character.",
     wizard_name_first: "Give your theme a name first.",
     wizard_unreadable: "That combination could not be made readable. Please report this.",
