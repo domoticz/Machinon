@@ -2299,30 +2299,33 @@ to tell this dialog was added later.
   Ghost families used everywhere else.
 - Sizing: the dvh-with-vh-fallback rule below.
 
-**Shared colour field** (`dzBuildColorField`, `src/js/theme-hub.js`) - one factory used by BOTH
-this wizard's colour fields and the Theme Hub's 7-swatch custom-colour editor (swatch order and
-list documented under [Colors](#colors) above). Renders the existing
-`.dz-hub-swatch` (native `<input type="color">`, unchanged markup/classes) plus a wheel-picker
-toggle button and a hex text field. The native input is KEPT, not replaced: it is the
-keyboard-accessible path and is genuinely good on desktop and Chrome Android. It was joined by a
-wheel and hex field because Firefox on Android renders `<input type="color">` as a coarse
-seven-band palette, which guts a feature whose entire premise is picking a colour - a
-pre-existing limitation that hit the manual editor too, not something the wizard introduced.
+**Shared colour field** (`dzBuildColorField`, `src/js/color-field.js`) - one factory used by BOTH
+this wizard's colour fields and the Theme Hub's custom-colour editor (swatch order and list
+documented under [Colors](#colors) above). A field is a label over a swatch button
+(`.dz-hub-swatch-input`: the colour inside a rim of the input background). Pressing it opens the
+colour panel after the swatches row; the open field's swatch carries a 2px accent outline.
+**Never `<input type="color">`:** Firefox on Android draws the system picker as seven bands, which
+cannot pick a theme colour, and a page cannot detect which picker it will get.
 
-Only ONE wheel/hex disclosure exists for the whole page (`DZ_COLOR_FIELD_DISCLOSURE`), moved to
-sit after whichever field is open (`field.anchor.insertAdjacentElement("afterend", ...)`) and
-rebuilt from scratch on every open, rather than one permanently attached under every swatch.
+The panel, top to bottom: title and close, the wheel (hue and saturation), Brightness, then the
+swatch chip and hex field. The Brightness track runs from black to the picked hue at full strength
+and its thumb is the 2D-picker cursor (the colour itself in a widget-background ring), not the
+accent-coloured slider thumb, because it shows a colour rather than a level. Title row, wheel and
+Brightness bar share the wheel's width; the Brightness label stands above its bar. The wheel and the
+slider keep hue, saturation and brightness as their own state: black or grey has no hue to read
+back, so deriving them from the hex would lose the hue on the way through.
+
+Keyboard: Enter or Space on a swatch opens the panel and moves focus to the wheel (Left/Right hue,
+Up/Down saturation); Escape closes the panel only, never the wizard around it, and focus returns to
+the swatch.
+
+Only ONE panel exists for the whole page, moved to the open field and rebuilt on every open.
 **Constraint, and the reason for the one-panel design:** `src/js/color-wheel.js`'s
-`dzAttachColorWheel` assigns its drag state (`activeCanvas`, `dragging`, `activeOnPick`) to
-MODULE-SCOPE singletons at attach time, not per-canvas, so a second concurrently-attached wheel
-would silently steal the drag gesture from the first. A wheel permanently attached under every one
-of the hub's seven swatches (or even both of the wizard's two fields) would therefore ship a
-visibly broken first wheel; a single shared, move-and-rebuild disclosure sidesteps the singleton
-rather than fighting it, and is better on phones anyway (a full wheel under every swatch would not
-fit at 360px). `onChange` fires once per COMPLETED pick - the native input's own change/input
-event, a wheel drag's release, or a valid hex entry - never continuously during a drag, mirroring
-the Color Popup's schedule-during-drag/flush-on-release contract, so a caller that persists on
-every call (the hub writes to the server on every change) is never hammered.
+`dzAttachColorWheel` keeps its drag state in MODULE-SCOPE singletons, so a second attached wheel
+would steal the drag gesture from the first; a wheel under every swatch would not fit a phone
+either. `live: true` (the wizard) calls `onChange` on every step of a drag. Otherwise (the hub,
+whose `onChange` writes to the server) it is called once per gesture: on release, or on keyup for a
+held arrow key.
 
 **Constraint, cross-feature hazard closed in review:** leaving a field's disclosure open and then
 opening the Color Popup elsewhere re-attaches the SAME module singletons to the popup's own

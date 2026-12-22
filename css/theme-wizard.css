@@ -10,9 +10,9 @@
    reuse .dz-hub-swatch verbatim, and the look tiles mirror .scheme-card. A
    user should not be able to tell this dialog was added later.
 
-   The colour fields' wheel + hex disclosure (.dz-color-field and friends) are
-   ALSO reused verbatim from css/theme-hub.css, which is where the shared
-   factory that builds them (dzBuildColorField, src/js/theme-hub.js) lives -
+   The colour fields' panel (.dz-color-field and friends) are
+   ALSO reused verbatim from css/theme-hub.css, built by the shared
+   factory dzBuildColorField (src/js/color-field.js) -
    nothing here redefines that component; this file only styles the parts
    unique to the wizard's own swatches row (.dz-wizard-swatches below). */
 

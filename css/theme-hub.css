@@ -741,14 +741,24 @@
     color: var(--dz-body-text);
 }
 
+/* A button drawn like a colour input: the colour inside a rim of the input
+   background, so a colour close to the page still shows as a field. */
 .dz-hub-swatch-input {
     width: 100%;
     height: 26px;
-    padding: 0;
+    box-sizing: border-box;
+    padding: 3px;
     border: 1px solid var(--dz-input-border);
     border-radius: 4px;
-    background: var(--dz-input-bg);
+    background: linear-gradient(var(--dz-swatch-color), var(--dz-swatch-color)) content-box, var(--dz-input-bg);
     cursor: pointer;
+}
+
+/* Drawn inward: the hub panel scrolls and clips whatever stands outside the
+   first swatch. */
+.dz-hub-swatch-input[aria-expanded="true"] {
+    outline: 2px solid var(--dz-accent-color);
+    outline-offset: -2px;
 }
 
 .dz-hub-swatch-input:disabled {
@@ -756,7 +766,7 @@
     cursor: not-allowed;
 }
 
-.dz-hub-swatch-input:focus-visible {
+.dz-hub-swatch-input:focus-visible:not([aria-expanded="true"]) {
     outline: none;
     box-shadow: var(--dz-btn-focus-ring);
 }
@@ -769,55 +779,12 @@
    dz-hub-swatch-save-btn" (see the reload-button note above); identity class
    kept as a harness/JS hook only. */
 
-/* ---- Shared colour field: wheel + hex disclosure ---------------------------
-   dzBuildColorField (src/js/theme-hub.js), shared verbatim by this editor's 7
-   swatches and the theme wizard's colour fields (css/theme-wizard.css does
-   not redefine any of this - see its own header note). .dz-hub-swatch keeps
-   its pre-existing geometry unchanged; .dz-color-field is the new outer
-   column (swatch label+input, then the wheel toggle below it), so the flex
-   item inside .dz-hub-swatches is now this wrapper instead of .dz-hub-swatch
-   directly, sized the same as before by .dz-hub-swatch's own 72px width. */
-.dz-color-field {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px; /* future --dz-gap token site (spacing project) */
-}
-
-/* Wheel-picker toggle: the codified icon-quiet family (own class, never
-   .btn-icon itself), matching .dz-wizard-close/.mk-rgbw-close's hit-box,
-   transparent background and tonal glyph hover filter. */
-.dz-color-field-wheel-btn {
-    width: var(--dz-btn-icon-box);
-    height: var(--dz-btn-icon-box);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-.dz-color-field-wheel-btn i {
-    font-size: var(--dz-icon-size-sm);
-    color: var(--dz-body-text);
-    transition: filter 0.18s ease;
-}
-
-.dz-color-field-wheel-btn:hover i,
-.dz-color-field-wheel-btn:focus-visible i { filter: saturate(1.6) brightness(1.15); }
-
-.dz-color-field-wheel-btn:focus-visible { box-shadow: var(--dz-btn-focus-ring); }
-
-.dz-color-field-wheel-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.dz-color-field-wheel-btn:disabled i { filter: none; }
+/* ---- Shared colour field ----------------------------------------------------
+   dzBuildColorField (src/js/color-field.js), used by this editor's swatches and
+   by the theme wizard's colour fields, which add no rules of their own. */
 
 /* The shared disclosure panel (exactly one on the page - see the singleton
-   note in dzBuildColorField): a plain inline reveal below the field's row,
+   note in src/js/color-field.js): a plain inline reveal below the field's row,
    the same "divider + spacing, no floating box" idiom as .dz-hub-about,
    never a shadowed popup - it lives inline in the page/dialog flow, not as
    an overlay. */
@@ -828,6 +795,8 @@
     gap: 8px; /* future --dz-gap token site (spacing project) */
     width: 100%;
     box-sizing: border-box;
+    margin-bottom: 12px; /* future --dz-gap token site (spacing project) */
+    scroll-margin: 12px;
     margin-top: 8px; /* future --dz-gap token site (spacing project) */
     padding-top: 8px; /* future --dz-gap token site (spacing project) */
     border-top: 1px solid var(--dz-input-border);
@@ -838,7 +807,7 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    max-width: 200px; /* the wheel's own width plus a little breathing room */
+    max-width: 180px; /* the wheel's width: title and close stand on its edges */
 }
 
 /* Codified dialog-title language: sm + semibold, sentence case (matches
@@ -882,6 +851,84 @@
     max-width: 100%;
     touch-action: none;
     cursor: crosshair;
+}
+
+.dz-color-field-wheel:focus-visible {
+    outline: none;
+    border-radius: 50%;
+    box-shadow: var(--dz-btn-focus-ring);
+}
+
+/* Brightness: the track runs from black to the picked hue at full strength and
+   the thumb is the 2D-picker cursor (the colour itself inside a ring), because
+   the slider shows a colour here, not a level. The input is taller than its
+   track so a finger can hit it. */
+.dz-color-field-bright {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 180px; /* the wheel's width, so the bar is centred under it */
+    margin: 0;
+}
+
+.dz-color-field-bright-label {
+    font-size: var(--dz-text-sm);
+    font-weight: var(--dz-weight-regular);
+    color: var(--dz-body-text);
+}
+
+.dz-color-field-bright-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: var(--dz-btn-icon-box);
+    margin: 0;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+}
+
+.dz-color-field-bright-input::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    height: 10px;
+    border: 1px solid var(--dz-input-border);
+    border-radius: 5px;
+    background: linear-gradient(to right, #000, var(--dz-swatch-bright));
+}
+
+.dz-color-field-bright-input::-moz-range-track {
+    box-sizing: border-box;
+    height: 10px;
+    border: 1px solid var(--dz-input-border);
+    border-radius: 5px;
+    background: linear-gradient(to right, #000, var(--dz-swatch-bright));
+}
+
+.dz-color-field-bright-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    border: 2px solid var(--dz-widget-bg);
+    border-radius: 50%;
+    outline: 1px solid var(--dz-input-border);
+    background: var(--dz-swatch-color);
+}
+
+.dz-color-field-bright-input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--dz-widget-bg);
+    border-radius: 50%;
+    outline: 1px solid var(--dz-input-border);
+    background: var(--dz-swatch-color);
+}
+
+.dz-color-field-bright-input:focus-visible {
+    border-radius: 5px;
+    box-shadow: var(--dz-btn-focus-ring);
 }
 
 /* Readout row: same idiom as .mk-rgbw-readout/.mk-rgbw-swatch/#mk-rgbw-hex

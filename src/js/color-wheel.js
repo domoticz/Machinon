@@ -202,7 +202,7 @@
        multiple times per gesture.
 
        For a caller whose canvas can outlive its moment of attachment: a
-       long-lived disclosure (src/js/theme-hub.js dzBuildColorField) is
+       long-lived disclosure (src/js/color-field.js) is
        attached once per open, but stays in the live DOM afterward (the
        Theme Hub reuses rather than rebuilds its own container across a
        leave-and-return, per dzBuildThemeHub/dzAdoptHubInto) rather than
