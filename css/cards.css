@@ -1487,6 +1487,14 @@ body table#itemtable tr > .options {
     margin-top: var(--dz-card-slider-align-nudge) !important;
 }
 
+/* Up and down over a slider belongs to the page: core's touch-action: none (and
+   jQuery UI's on the handle) would refuse the scroll that
+   src/js/touch-scroll-guard.js leaves to the browser. */
+.dimslider.ui-slider,
+.dimslider.ui-slider .ui-slider-handle {
+    touch-action: pan-y pinch-zoom;
+}
+
 /* Blinds sliders (any card with a second icon cell). Anchor BOTH edges instead
    of sizing by percentage: a % width moves the track's left edge with card
    width, and under ~330px cards (small phones) the old 50% track crossed the

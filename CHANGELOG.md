@@ -4,6 +4,8 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+- On a phone or tablet, scrolling with your finger on a dimmer or blinds slider now just scrolls the page instead of changing the level; tap the slider or drag it sideways to set it
+
 ## [2.12.0] - 2026-11-27
 
 - The "everything is fine" banner no longer hides behind the menu bar when menu-bar icons are on.

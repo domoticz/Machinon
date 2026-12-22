@@ -2214,6 +2214,10 @@ variable width implied a scale that does not exist.
   adding the same token, both caps render rounded at every level. Same fix applied to the
   mobile card's duplicate rule (`css/dashboard_mobile.css`).
 - Handle: 15px circle, solid `var(--dz-accent-color)`, positioned -5px top
+- Touch: up or down over the slider scrolls the page and never changes the level, a sideways
+  drag sets it, a tap sets it on release (`src/js/touch-scroll-guard.js`, which also covers the
+  Dynamic Dashboard's Quick Actions slider). The slider is `touch-action: pan-y`, not core's
+  `none`
 - Width: `calc(100% - 100px)` (start point fixed relative to the card, so it never crosses the device icon), 55% on wide screens (1200px+)
 - Blinds cards (any card with a second icon cell): track anchored on BOTH edges instead of a fixed width, so it can never overlap the blind icons at any card width. **Constraint.** The anchoring derivation and the Dynamic Dashboard's zeroed-margin variant live with the blinds rules in `css/cards.css`.
 
