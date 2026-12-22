@@ -116,11 +116,18 @@ if (onAcc < 3.0) { fails.push(dzT("hub.schemes.wcag_accent", { ratio: onAcc.toFi
 }
 return fails;
 }
-function warnIfContrastFails(cs, what) {
+var DZ_CONTRAST_WARNING = null;
+function warnIfContrastFails(cs, title) {
 var fails = schemeContrastFailures(cs);
-if (fails.length && typeof generate_noty === "function") {
-generate_noty('warning', dzT("toasts.wcag_fails", { what: what, failures: fails.join("; ") }), 8000);
+if (!fails.length) {
+if (DZ_CONTRAST_WARNING) { DZ_CONTRAST_WARNING.close(); }
+DZ_CONTRAST_WARNING = null;
+return fails;
 }
+if (DZ_CONTRAST_WARNING && DZ_CONTRAST_WARNING.update(title, fails)) { return fails; }
+DZ_CONTRAST_WARNING = dzToast({
+type: "warning", title: title, bodyLines: fails, timeout: 8000, source: "theme"
+});
 return fails;
 }
 function dzSchemeNameError(name) {
@@ -148,7 +155,7 @@ cacheThemeSettings();
 persistSchemeChoice();
 renderSchemePicker();
 dzApplyColorMode();
-warnIfContrastFails(theme.color_scheme, dzT("hub.schemes.wcag_what_preset", { name: name }));
+warnIfContrastFails(theme.color_scheme, dzT("toasts.hard_to_read_preset", { name: name }));
 }
 function deleteUserScheme(name, variant) {
 var all = theme.user_schemes || [];

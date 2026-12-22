@@ -373,6 +373,7 @@ function dzToastDrain() {
 while (dzToastQueue.length && dzToastVisible.length < dzToastMaxVisible()) {
 var entry = dzToastQueue.shift();
 var rec = dzToastShow(entry.ev);
+entry.rec = rec;
 if (entry.total) {
 rec.total = entry.total;
 rec.names = entry.names.slice();
@@ -412,11 +413,31 @@ return { close: function() { dzToastRemove(live); }, shown: true, duplicate: dup
 if (dzToastVisible.length >= dzToastMaxVisible()) {
 var entry = dzToastQueuePush(ev);
 dzToastLogDecision(ev, "queued", entry.total);
-return { close: function() { dzToastCancelQueued(entry); }, shown: true };
+return {
+close: function() { if (entry.rec) { dzToastRemove(entry.rec); } else { dzToastCancelQueued(entry); } },
+update: function(title, lines) { return dzToastUpdate(entry.rec || entry, title, lines); },
+shown: true
+};
 }
 var rec = dzToastShow(ev);
 dzToastLogDecision(ev, "shown", rec.total);
-return { close: function() { dzToastRemove(rec); }, shown: true };
+return {
+close: function() { dzToastRemove(rec); },
+update: function(title, lines) { return dzToastUpdate(rec, title, lines); },
+shown: true
+};
+}
+function dzToastUpdate(rec, title, lines) {
+if (rec.removed) return false;
+rec.ev.title = title;
+if (lines) rec.ev.bodyLines = lines;
+if (rec.queued) return true;
+rec.el.querySelector(".dz-toast-title").textContent = title;
+if (lines) dzToastRenderBodyLines(rec.el.querySelector(".dz-toast-body"), lines);
+dzToastStopTimer(rec);
+rec.remaining = rec.base;
+dzToastStartTimer(rec);
+return true;
 }
 function dzToastLogDecision(ev, outcome, total) {
 if (typeof dzLogOn === "undefined" || !dzLogOn) return;

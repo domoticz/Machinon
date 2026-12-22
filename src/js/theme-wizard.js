@@ -158,7 +158,7 @@ return wrap;
 }
 function dzWizardSwatch(label, value, onChange, anchor) {
 var built = dzBuildColorField(label, value, onChange, {
-nativeEvent: "input",
+live: true,
 disclosureAnchor: anchor
 });
 return built.wrap;

@@ -68,6 +68,15 @@ var li = document.getElementById(id);
 if (li) li.classList.toggle("current_page_item", onHub);
 });
 }
+function dzHubTabsFade(tabs) {
+function update() {
+var left = tabs.scrollLeft;
+tabs.classList.toggle("has-more-left", left > 1);
+tabs.classList.toggle("has-more-right", left + tabs.clientWidth < tabs.scrollWidth - 1);
+}
+tabs.addEventListener("scroll", update, { passive: true });
+if (typeof ResizeObserver === "function") new ResizeObserver(update).observe(tabs);
+}
 function dzBuildThemeHub(routeHost) {
 var built = document.getElementById(DZ_HUB_ID);
 if (built) return routeHost ? dzAdoptHubInto(built, routeHost) : built;
@@ -101,6 +110,7 @@ e.preventDefault();
 next.click();
 next.focus();
 });
+dzHubTabsFade(tabs);
 var panel = document.createElement("div");
 panel.className = "dz-hub-panel";
 var hubIsAdmin = (typeof dzSettingsMode === "function") ? dzSettingsMode().admin !== false : true;
@@ -735,197 +745,6 @@ registerSchemePickerContainer(DZ_HUB_SCHEME_PICKER_ID);
 }
 return mount;
 }
-var DZ_COLOR_FIELD_DISCLOSURE = null;
-var DZ_COLOR_FIELD_ACTIVE = null;
-var DZ_COLOR_FIELD_WHEEL_SIZE = 180;
-function dzColorFieldHsvToRgb(h, s, v) {
-var i = Math.floor(h * 6), f = h * 6 - i;
-var p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
-var r, g, b;
-switch (i % 6) {
-case 0: r = v; g = t; b = p; break;
-case 1: r = q; g = v; b = p; break;
-case 2: r = p; g = v; b = t; break;
-case 3: r = p; g = q; b = v; break;
-case 4: r = t; g = p; b = v; break;
-default: r = v; g = p; b = q;
-}
-return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
-}
-function dzColorFieldRgbToHsv(r, g, b) {
-r /= 255; g /= 255; b /= 255;
-var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-var h = 0, s = max === 0 ? 0 : d / max;
-if (d !== 0) {
-if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
-else if (max === g) h = ((b - r) / d + 2) / 6;
-else h = ((r - g) / d + 4) / 6;
-}
-return { h: h, s: s, v: max };
-}
-function dzColorFieldToHex2(n) { return ("0" + n.toString(16)).slice(-2); }
-function dzColorFieldRgbToHex(r, g, b) {
-return "#" + dzColorFieldToHex2(r) + dzColorFieldToHex2(g) + dzColorFieldToHex2(b);
-}
-function dzColorFieldParseHex(raw) {
-var m = /^#?([0-9a-f]{6})$/i.exec(String(raw || "").trim());
-return m ? ("#" + m[1]).toUpperCase() : null;
-}
-function dzBuildColorField(label, value, onChange, opts) {
-opts = opts || {};
-var wrap = document.createElement("div");
-wrap.className = "dz-color-field";
-var cell = document.createElement("label");
-cell.className = "dz-hub-swatch";
-var span = document.createElement("span");
-span.className = "dz-hub-swatch-label";
-span.textContent = label;
-cell.appendChild(span);
-var input = document.createElement("input");
-input.type = "color";
-input.className = "dz-hub-swatch-input";
-if (opts.inputId) input.id = opts.inputId;
-if (opts.dataColorKey) input.setAttribute("data-color-key", opts.dataColorKey);
-input.value = value || "#000000";
-if (opts.disabled) input.disabled = true;
-cell.appendChild(input);
-wrap.appendChild(cell);
-var wheelBtn = document.createElement("button");
-wheelBtn.type = "button";
-wheelBtn.className = "dz-color-field-wheel-btn";
-wheelBtn.disabled = !!opts.disabled;
-wheelBtn.setAttribute("aria-label", dzT("hub.schemes.wheel_aria", { label: label }));
-var icon = document.createElement("i");
-icon.className = "icon ion-md-color-palette";
-wheelBtn.appendChild(icon);
-wrap.appendChild(wheelBtn);
-var field = {
-wrap: wrap,
-input: input,
-anchor: opts.disclosureAnchor || wrap,
-label: label,
-liveWheel: (opts.nativeEvent || "change") === "input",
-commit: function (hex) {
-input.value = hex;
-onChange(hex.toUpperCase());
-}
-};
-input.addEventListener(opts.nativeEvent || "change", function () {
-onChange(input.value.toUpperCase());
-if (DZ_COLOR_FIELD_ACTIVE === field) { dzColorFieldPaint(input.value); }
-});
-wheelBtn.addEventListener("click", function () { dzColorFieldToggle(field); });
-return field;
-}
-function dzColorFieldDisclosure() {
-if (!DZ_COLOR_FIELD_DISCLOSURE) {
-DZ_COLOR_FIELD_DISCLOSURE = document.createElement("div");
-DZ_COLOR_FIELD_DISCLOSURE.className = "dz-color-field-disclosure";
-}
-return DZ_COLOR_FIELD_DISCLOSURE;
-}
-function dzColorFieldClose() {
-if (!DZ_COLOR_FIELD_DISCLOSURE) return;
-if (DZ_COLOR_FIELD_DISCLOSURE.parentNode) {
-DZ_COLOR_FIELD_DISCLOSURE.parentNode.removeChild(DZ_COLOR_FIELD_DISCLOSURE);
-}
-DZ_COLOR_FIELD_DISCLOSURE.textContent = "";
-DZ_COLOR_FIELD_ACTIVE = null;
-}
-function dzColorFieldToggle(field) {
-if (DZ_COLOR_FIELD_ACTIVE === field) { dzColorFieldClose(); return; }
-dzColorFieldOpen(field);
-}
-function dzColorFieldOpen(field) {
-if (field.input.disabled) return;
-var panel = dzColorFieldDisclosure();
-panel.textContent = "";
-DZ_COLOR_FIELD_ACTIVE = field;
-var head = document.createElement("div");
-head.className = "dz-color-field-disclosure-head";
-var title = document.createElement("span");
-title.className = "dz-color-field-disclosure-title";
-title.textContent = field.label;
-var close = document.createElement("button");
-close.type = "button";
-close.className = "dz-color-field-disclosure-close";
-close.setAttribute("aria-label", dzT("common.close"));
-var closeIcon = document.createElement("i");
-closeIcon.className = "icon ion-md-close";
-close.appendChild(closeIcon);
-close.addEventListener("click", dzColorFieldClose);
-head.appendChild(title);
-head.appendChild(close);
-panel.appendChild(head);
-var wheelWrap = document.createElement("div");
-wheelWrap.className = "dz-color-field-wheel-wrap";
-var canvas = document.createElement("canvas");
-canvas.className = "dz-color-field-wheel";
-canvas.width = DZ_COLOR_FIELD_WHEEL_SIZE;
-canvas.height = DZ_COLOR_FIELD_WHEEL_SIZE;
-wheelWrap.appendChild(canvas);
-panel.appendChild(wheelWrap);
-var readout = document.createElement("div");
-readout.className = "dz-color-field-readout";
-var swatch = document.createElement("span");
-swatch.className = "dz-color-field-swatch";
-var hex = document.createElement("input");
-hex.type = "text";
-hex.className = "dz-color-field-hex";
-hex.maxLength = 7;
-hex.autocomplete = "off";
-hex.setAttribute("aria-label", dzT("hub.schemes.hex_aria", { label: field.label }));
-readout.appendChild(swatch);
-readout.appendChild(hex);
-panel.appendChild(readout);
-field.anchor.insertAdjacentElement("afterend", panel);
-function paintFrom(hexValue) {
-var parsed = dzColorFieldParseHex(hexValue);
-if (!parsed) return;
-var v = parseInt(parsed.slice(1), 16);
-var r = (v >> 16) & 255, g = (v >> 8) & 255, b = v & 255;
-swatch.style.background = "rgb(" + r + "," + g + "," + b + ")";
-hex.value = parsed;
-field.input.value = parsed;
-if (typeof window.dzDrawColorWheel === "function") {
-var hsv = dzColorFieldRgbToHsv(r, g, b);
-window.dzDrawColorWheel(canvas, DZ_COLOR_FIELD_WHEEL_SIZE, hsv.h * 360, hsv.s);
-}
-}
-field.paint = paintFrom;
-paintFrom(field.input.value);
-hex.addEventListener("change", function () {
-var parsed = dzColorFieldParseHex(hex.value);
-if (!parsed) { paintFrom(field.input.value); return; }
-paintFrom(parsed);
-field.commit(parsed);
-});
-function onWheelPick(hueDegrees, saturation) {
-var rgb = dzColorFieldHsvToRgb((((hueDegrees % 360) + 360) % 360) / 360, saturation, 1);
-var liveHex = dzColorFieldRgbToHex(rgb.r, rgb.g, rgb.b);
-paintFrom(liveHex);
-if (field.liveWheel) { field.commit(liveHex); }
-}
-function onWheelCommit() {
-var parsed = dzColorFieldParseHex(hex.value) || field.input.value;
-field.commit(parsed);
-}
-function reclaimWheelSingleton() {
-if (typeof window.dzReclaimColorWheel === "function") {
-window.dzReclaimColorWheel(canvas, DZ_COLOR_FIELD_WHEEL_SIZE, onWheelPick, onWheelCommit);
-}
-}
-if (typeof window.dzAttachColorWheel === "function") {
-canvas.addEventListener("mousedown", reclaimWheelSingleton);
-canvas.addEventListener("touchstart", reclaimWheelSingleton);
-window.dzAttachColorWheel(canvas, DZ_COLOR_FIELD_WHEEL_SIZE, onWheelPick, onWheelCommit);
-}
-}
-function dzColorFieldPaint(hex) {
-if (DZ_COLOR_FIELD_ACTIVE && typeof DZ_COLOR_FIELD_ACTIVE.paint === "function") {
-DZ_COLOR_FIELD_ACTIVE.paint(hex);
-}
-}
 function dzHubCustomColorsMount(entry) {
 var mount = document.createElement("div");
 mount.className = "dz-hub-custom-mount";
@@ -961,12 +780,11 @@ theme.color_scheme[field.field] = hex;
 cacheThemeSettings();
 dzHubPersist();
 dzHubRepaintColors();
-warnIfContrastFails(theme.color_scheme, dzT("hub.schemes.wcag_what_custom"));
+warnIfContrastFails(theme.color_scheme, dzT("toasts.hard_to_read"));
 }, {
 inputId: DZ_HUB_COLOR_INPUT_PREFIX + field.suffix,
 dataColorKey: field.suffix,
 disabled: theme.scheme !== "custom",
-nativeEvent: "change",
 disclosureAnchor: anchor
 });
 return built.wrap;
@@ -980,19 +798,14 @@ DZ_COLOR_SCHEME_FIELDS.forEach(function (field) {
 var input = hub.querySelector("#" + DZ_HUB_COLOR_INPUT_PREFIX + field.suffix);
 if (!input) return;
 if (cs[field.field]) {
-input.value = cs[field.field];
+dzColorFieldSetValue(input, cs[field.field]);
 if (DZ_COLOR_FIELD_ACTIVE && DZ_COLOR_FIELD_ACTIVE.input === input) {
 dzColorFieldPaint(input.value);
 }
 }
 input.disabled = !isCustom;
-var wrap = input.closest(".dz-color-field");
-var wheelBtn = wrap && wrap.querySelector(".dz-color-field-wheel-btn");
-if (wheelBtn) {
-wheelBtn.disabled = !isCustom;
 if (!isCustom && DZ_COLOR_FIELD_ACTIVE && DZ_COLOR_FIELD_ACTIVE.input === input) {
 dzColorFieldClose();
-}
 }
 });
 }

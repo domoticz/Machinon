@@ -135,6 +135,7 @@ var THEME_MODULES = [
 "src/js/search.js",
 "src/js/page.js",
 "src/js/theme-hub-previews.js",
+"src/js/color-field.js",
 "src/js/theme-hub.js",
 "src/js/color-wheel.js",
 "src/js/theme-wizard.js",
@@ -144,6 +145,7 @@ var THEME_MODULES = [
 "src/js/device-copy.js",
 "src/js/devices.js",
 "src/js/card-drag-handle.js",
+"src/js/touch-scroll-guard.js",
 "src/js/floorplan-stage.js",
 "src/js/chart-export.js",
 "src/js/menu-icons.js"
