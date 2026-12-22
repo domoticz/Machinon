@@ -212,6 +212,7 @@ var THEME_MODULES = [
     "src/js/device-copy.js",
     "src/js/devices.js",
     "src/js/card-drag-handle.js",
+    "src/js/touch-scroll-guard.js",
     "src/js/floorplan-stage.js",
     "src/js/chart-export.js",
     "src/js/menu-icons.js"
