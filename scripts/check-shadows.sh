@@ -24,13 +24,14 @@ cd "$(dirname "$0")/.."
 fail=0
 
 # Files carrying only token *definitions* (dz-tokens.css, dark.css) or vendor
-# code (ionicons.min.css) are exempt; everything else tracked, plus anything
+# code (ionicons.min.css, glightbox.min.css) are exempt; everything else tracked, plus anything
 # new and not yet committed but not gitignored either, is in scope. Deriving
 # the set from git rather than a glob means a new css file - anywhere in the
 # repo, not just css/ or the root - can't silently dodge the gate.
 exclude="dz-tokens.css
 dark.css
-css/ionicons.min.css"
+css/ionicons.min.css
+docs/stylesheets/glightbox.min.css"
 files=$( { git ls-files -- '*.css'; git ls-files -o --exclude-standard -- '*.css'; } \
          | sort -u | grep -vFxf <(printf '%s\n' "$exclude") )
 
