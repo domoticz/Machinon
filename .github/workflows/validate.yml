@@ -83,6 +83,10 @@ jobs:
       - name: Published site makes no external requests
         run: |
           cp -r site/* build/
+          # Without its own copy on the page, the theme's bundle fetches
+          # GLightbox from unpkg.com, which the host check below cannot see.
+          grep -q 'javascripts/glightbox.min.js' build/docs/index.html
+          grep -q 'stylesheets/glightbox.min.css' build/docs/index.html
           # The theme's vendored JS bundle (assets/javascripts/bundle*.min.js
           # and its source map) contains the literal string
           # "https://api.github.com/repos/..." as dead code for the
@@ -101,7 +105,10 @@ jobs:
           # gone from the built HTML, and nothing else in this step checks
           # that trust is still warranted. Do not remove either assertion
           # while the exclusion stays.
-          if grep -rIlE 'https?://(fonts\.(googleapis|gstatic)\.com|api\.github\.com|cdn\.|unpkg\.com|cdnjs\.)' build/ --exclude='bundle*.min.js*' ; then
+          #
+          # glightbox.min.js is excluded because it names a CDN for a video
+          # player it only loads on video slides, and the manual has none.
+          if grep -rIlE 'https?://(fonts\.(googleapis|gstatic)\.com|api\.github\.com|cdn\.|unpkg\.com|cdnjs\.)' build/ --exclude='bundle*.min.js*' --exclude='glightbox.min.js' ; then
             echo "external asset host referenced in the built site" >&2
             exit 1
           fi
