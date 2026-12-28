@@ -43,6 +43,22 @@
 }());
 </script>
 <link rel="stylesheet" href="style.css">
+<script>
+/* Cookieless visit counter. The manual loads the same one through
+   docs/javascripts/analytics.js. */
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['disableCookies']);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  _paq.push(['enableHeartBeatTimer']);
+  (function() {
+    var u = 'https://codstats.nl/a/p.php';
+    _paq.push(['setTrackerUrl', u]);
+    _paq.push(['setSiteId', '7']);
+    var d = document, g = d.createElement('script');
+    g.async = true; g.src = u; d.head.appendChild(g);
+  })();
+</script>
 </head>
 <body>
 

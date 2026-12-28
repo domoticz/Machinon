@@ -33,7 +33,7 @@ jobs:
         run: python3 -m pytest scripts/test_strip_comments.py -q
 
       - name: Site and docs unit tests
-        run: python3 -m pytest scripts/test_gen_site_tokens.py scripts/test_check_site.py scripts/test_check_contrast.py scripts/test_check_settings_docs.py scripts/test_check_png_optimized.py scripts/test_check_console_calls.py scripts/test_check_global_collisions.py scripts/test_check_important.py -q
+        run: python3 -m pytest scripts/test_gen_site_tokens.py scripts/test_check_site.py scripts/test_check_contrast.py scripts/test_check_settings_docs.py scripts/test_check_png_optimized.py scripts/test_check_console_calls.py scripts/test_check_global_collisions.py scripts/test_check_important.py scripts/test_check_external_hosts.py -q
 
       - name: Icon and status-glow contrast unit tests
         run: python3 -m pytest scripts/test_measure_icon_contrast.py -q
@@ -80,11 +80,12 @@ jobs:
       - name: Manual builds clean
         run: zensical build --clean --strict
 
-      - name: Published site makes no external requests
+      - name: Published site contacts no external host except the visit counter
         run: |
           cp -r site/* build/
+          python3 scripts/check-external-hosts.py build
           # Without its own copy on the page, the theme's bundle fetches
-          # GLightbox from unpkg.com, which the host check below cannot see.
+          # GLightbox from unpkg.com, which the host checks cannot see.
           grep -q 'javascripts/glightbox.min.js' build/docs/index.html
           grep -q 'stylesheets/glightbox.min.css' build/docs/index.html
           # The theme's vendored JS bundle (assets/javascripts/bundle*.min.js
@@ -107,7 +108,8 @@ jobs:
           # while the exclusion stays.
           #
           # glightbox.min.js is excluded because it names a CDN for a video
-          # player it only loads on video slides, and the manual has none.
+          # player it only loads on video slides. check-external-hosts.py
+          # above still scans that file and allows that one host in it.
           if grep -rIlE 'https?://(fonts\.(googleapis|gstatic)\.com|api\.github\.com|cdn\.|unpkg\.com|cdnjs\.)' build/ --exclude='bundle*.min.js*' --exclude='glightbox.min.js' ; then
             echo "external asset host referenced in the built site" >&2
             exit 1

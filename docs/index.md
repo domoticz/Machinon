@@ -44,3 +44,12 @@ detail.
 New to Machinon? Start with [Installation](installation.md) to get the theme running, then open
 [Theme Hub](theme-hub.md) to see what you can configure and how those settings are shared (or
 not) between users.
+
+## Visit statistics on this website
+
+This website counts visits with a self-hosted Matomo, on a server run by Machinon's maintainer. It
+records which pages are opened and for how long, which links are followed, what is searched for in
+this manual, and general details such as browser type. It sets no cookies, and visitors' IP
+addresses are stored shortened. The numbers show which pages are useful and what is missing.
+
+The counter exists only on this website. It is not part of the theme you install in Domoticz.
