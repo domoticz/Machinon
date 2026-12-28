@@ -15,7 +15,7 @@
   built without it, data-md-component="source" reappears and the theme's
   bundle still carries the api.github.com call.
 
-  validate.yml's "Published site makes no external requests" step asserts
+  validate.yml's "Published site contacts no external host except the visit counter" step asserts
   that data-md-component="source" stays absent from the built manual and
   that the repository link still renders, specifically so a version bump
   that silently breaks this override (renamed partial, restructured markup,
