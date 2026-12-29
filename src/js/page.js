@@ -22,6 +22,7 @@ domWaiters[key].observe(document.getElementById("holder") || document.body, { ch
 }
 function locationHashChanged() {
 setPageTitle();
+if (location.hash === "#/Login") dzLoginCredit();
 $(".current_page_item:not(:first)").removeClass("current_page_item");
 whenElementRenders("search-readonly", "#search", function() {
 if (location.hash == "#/Dashboard" && !isMobile || location.hash == "#/LightSwitches" || location.hash == "#/Scenes" || location.hash == "#/Temperature" || location.hash == "#/Weather" || location.hash == "#/Utility") {
@@ -89,9 +90,37 @@ dzAddHalLens(svg);
 if (hide) svg.style.display = "none";
 container.prepend(svg);
 };
-if (setLogo._svg) { mount(setLogo._svg); return; }
-setLogo._pending = setLogo._pending || fetch("images/machinon/brand/logo.svg").then(function (r) { return r.text(); });
-setLogo._pending.then(function (t) { setLogo._svg = t; mount(t); });
+if (dzBrandLogo.svg) { mount(dzBrandLogo.svg); return; }
+dzBrandLogo().then(mount);
+}
+function dzBrandLogo() {
+dzBrandLogo.pending = dzBrandLogo.pending || fetch("images/machinon/brand/logo.svg")
+.then(function (r) { return r.text(); })
+.then(function (t) { dzBrandLogo.svg = t; return t; });
+return dzBrandLogo.pending;
+}
+function dzLoginCredit() {
+dzBrandLogo().then(function (markup) {
+var add = function () {
+$("#canvas-login ~ .glass-container .login-title").each(function () {
+if ($(this).next(".dz-login-credit").length) return;
+var svg = document.importNode(
+new DOMParser().parseFromString(markup, "image/svg+xml").documentElement, true);
+$(this).after($('<div class="dz-login-credit"></div>').text(dzT("login.styled_by")).append(svg));
+});
+};
+add();
+if (dzLoginCredit.observer) return;
+dzLoginCredit.observer = new MutationObserver(function () {
+if (location.hash !== "#/Login") {
+dzLoginCredit.observer.disconnect();
+dzLoginCredit.observer = null;
+return;
+}
+add();
+});
+dzLoginCredit.observer.observe(document.getElementById("holder") || document.body, { childList: true, subtree: true });
+});
 }
 function dzAddHalLens(svg) {
 var ns = "http://www.w3.org/2000/svg";

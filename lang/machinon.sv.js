@@ -11,6 +11,9 @@ copy_details: "Kopiera enhetsdetaljer",
 copied: "Kopierat",
 fallback: "Kopieringen misslyckades: markera texten och kopiera den manuellt"
 },
+login: {
+styled_by: "formgiven av"
+},
 header: {
 mainmenu: "Huvudmeny",
 type_to_search: "Skriv för att söka",

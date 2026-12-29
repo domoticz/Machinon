@@ -2,6 +2,7 @@ var DZ_FILTER_HIDDEN = "dz-filtered-out";
 var DZ_CAMERA_HIDDEN = "dz-camera-filtered-out";
 var dzActiveFilter = null;
 var dzFilterGeneration = 0;
+var dzActiveQuery = "";
 function dzFilterCards() {
 var root = document.querySelector(".dd-grid");
 if (!root) { return []; }
@@ -22,6 +23,7 @@ dzReapplyDeviceFilter();
 }
 function dzClearDeviceFilter() {
 dzActiveFilter = null;
+dzActiveQuery = "";
 var cards = dzFilterCards();
 cards.forEach(function (card) {
 var wasHidden = card.classList.contains(DZ_FILTER_HIDDEN) || card.style.display === "none";
@@ -75,6 +77,18 @@ if (showAll) { return; }
 var count = $(".liveSearchShown").length + shown;
 if (typeof _tbDisplayResults === "function") { _tbDisplayResults(count || phrase.length, count); }
 }
+function dzCarryDashboardSearch() {
+var input = document.getElementById("searchInput");
+if (!input || !input.value) { return; }
+var search = document.getElementById("search");
+if (search && search.classList.contains("readonly")) { return; }
+var cards = dzFilterCards();
+if (!cards.length) { return; }
+var current = dzActiveQuery === input.value && cards.every(function (card) {
+return card.dzSearchGeneration === dzFilterGeneration;
+});
+if (!current) { $(input).trigger("change"); }
+}
 function dzWireDashboardSearch() {
 $(document).on("keyup change", "#searchInput", function () {
 var value = this.value;
@@ -84,6 +98,8 @@ dzClearDeviceFilter();
 return;
 }
 if (!dzFilterCards().length) { return; }
+dzActiveQuery = value;
 dzApplyDeviceFilter(dzDashboardSearchPredicate(value));
 });
+dzOnDomSettled(dzCarryDashboardSearch);
 }

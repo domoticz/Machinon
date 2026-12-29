@@ -39,6 +39,7 @@ var DZ_REPAIR_IDENTITY = [
 '--dz-widget-energy-water', '--dz-widget-energy-price', '--dz-widget-energy-grid',
 '--dz-sun-color', '--dz-moon-color'
 ];
+var DZ_REPAIR_TEXT = ['--dz-text-danger', '--dz-text-ok'];
 function repairFixedColors() {
 if (typeof dzRepairAgainstSurface !== 'function') { return; }
 var html = document.documentElement;
@@ -63,6 +64,12 @@ var token = DZ_REPAIR_IDENTITY[j];
 var value = dzCssColorToHex(read(token));
 if (!value) { continue; }
 html.style.setProperty(token, dzRepairAgainstSurface(value, card, DZ_REPAIR_TARGET_IDENTITY));
+}
+for (var k = 0; k < DZ_REPAIR_TEXT.length; k++) {
+var textToken = DZ_REPAIR_TEXT[k];
+var textValue = dzCssColorToHex(read(textToken));
+if (!textValue) { continue; }
+html.style.setProperty(textToken, dzRepairAgainstSurface(textValue, card, DZ_REPAIR_TARGET_TEXT));
 }
 }
 function dzCssColorToHex(value) {
@@ -156,6 +163,7 @@ s.removeProperty('--dz-status-' + DZ_REPAIR_STATUS[j] + '-values');
 s.removeProperty('--dz-toast-severity-' + DZ_REPAIR_STATUS[j]);
 }
 for (var k = 0; k < DZ_REPAIR_IDENTITY.length; k++) { s.removeProperty(DZ_REPAIR_IDENTITY[k]); }
+for (var t = 0; t < DZ_REPAIR_TEXT.length; t++) { s.removeProperty(DZ_REPAIR_TEXT[t]); }
 }
 function applyCardWidths() {
 var s = document.documentElement.style;

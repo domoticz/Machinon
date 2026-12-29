@@ -11,6 +11,9 @@ copy_details: "Copier les détails de l'appareil",
 copied: "Copié",
 fallback: "Échec de la copie : sélectionnez ce texte et copiez-le manuellement"
 },
+login: {
+styled_by: "habillé par"
+},
 header: {
 mainmenu: "Menu principal",
 type_to_search: "Tapez pour rechercher",

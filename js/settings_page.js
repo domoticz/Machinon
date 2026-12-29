@@ -20,6 +20,7 @@ const TILE_ICONS = {
 "#Devices": "devices.png",
 "#Setup": "setup.png",
 "#Energy": "energy.png",
+"#EnergyWeather": "energyweather.png",
 "#Update": "update.png",
 "#Cam": "cam.png",
 "#Users": "users.png",
@@ -120,13 +121,15 @@ $("#search").addClass("readonly");
 $("body").css("overflow", "auto");
 $(host).append('<div id="machinoSettings" class="container-fluid">');
 $("#machinoSettings").append('<ul class="mHeaderBtn">').append('<div class="page-header-small"><h1 data-i18n="Settings">Settings</h2></div>').append('<ul class="machinon_ul">');
-$("#machinoSettings ul.mHeaderBtn").append('<li class="btn btn-danger" onclick="javascript:SwitchLayout(\'Restart\')"><i class="ion-ios-refresh"></i><div data-i18n="Restart System">Restart System</div></li><li class="btn btn-danger" onclick="javascript:SwitchLayout(\'Shutdown\')"><i class="ion-ios-power"></i><div data-i18n="Shutdown System">Shutdown System</div></li><li class="btn btn-danger" onclick="location.href=\'#/Logout\'"><i class="ion-ios-log-out"></i><div data-i18n="Logout">Logout</div></li>');
+$("#machinoSettings ul.mHeaderBtn").append('<li class="btn btn-danger" onclick="javascript:SwitchLayout(\'Restart\')"><i class="ion-ios-refresh"></i><div data-i18n="Restart System">Restart System</div></li><li class="btn btn-danger" onclick="javascript:SwitchLayout(\'Shutdown\')"><i class="ion-ios-power"></i><div data-i18n="Shutdown System">Shutdown System</div></li><li class="btn btn-danger" onclick="dzThemeNavigate(\'#/Logout\')"><i class="ion-ios-log-out"></i><div data-i18n="Logout">Logout</div></li>');
 const grid = $("#machinoSettings ul.machinon_ul");
 harvestMenu(mSettings.children("ul")).forEach(function (entry) {
 grid.append(entry.links ? buildDropdownTile(entry) : buildTile(entry));
 });
 grid.on("click", "li[data-target]", function () {
-location.href = $(this).attr("data-target");
+const target = $(this).attr("data-target");
+if (target.indexOf("#/") === 0) dzThemeNavigate(target);
+else location.href = target;
 });
 $("#machinoSettings").i18n();
 if (!dzIsAdmin()) $("#machinoSettings").remove();

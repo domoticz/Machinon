@@ -1,5 +1,6 @@
 var DZ_REPAIR_TARGET_STATUS = 4.0;
 var DZ_REPAIR_TARGET_IDENTITY = 3.2;
+var DZ_REPAIR_TARGET_TEXT = 4.5;
 var DZ_REPAIR_TARGET_TILE = 3.0;
 var DZ_REPAIR_TILE_MIX = 0.15;
 function dzRepairMix(fgHex, bgHex, ratio) {

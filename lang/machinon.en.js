@@ -11,6 +11,9 @@ copy_details: "Copy device details",
 copied: "Copied",
 fallback: "Copy failed: select this text and copy it manually"
 },
+login: {
+styled_by: "styled by"
+},
 header: {
 mainmenu: "Main menu",
 type_to_search: "Type to search",

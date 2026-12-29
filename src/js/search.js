@@ -14,7 +14,7 @@ for (var i = 0; i < cards.length; i++) {
 if (cards[i].getClientRects().length) { empty = false; break; }
 }
 }
-var view = document.querySelector("#main-view > .container-fluid, #main-view > .container");
+var view = document.querySelector("#main-view > .container-fluid, #main-view > .container, #main-view > .dd-page");
 if (!empty || !view) {
 if (existing) existing.parentNode.removeChild(existing);
 return;
@@ -33,7 +33,8 @@ clear.className = "btn btn-default dz-search-empty-clear";
 clear.textContent = dzT("header.clear_search");
 clear.addEventListener("click", function () { if (dzSearchClear) dzSearchClear(); });
 existing.appendChild(clear);
-view.insertBefore(existing, view.firstChild);
+var bars = view.querySelectorAll(":scope > .dd-topbar, :scope > .dd-toolbar, :scope > .dd-design-bar");
+view.insertBefore(existing, bars.length ? bars[bars.length - 1].nextSibling : view.firstChild);
 }
 existing.querySelector(".dz-search-empty-text").textContent = dzT("header.search_no_match", { query: query });
 }
