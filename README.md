@@ -87,6 +87,14 @@ The Switches page, showing lights, sensors, and other on/off devices as cards.
 
 The Utility page, listing counters and usage devices like electricity, gas, and water. The colored strips along the card tops are Bar Ranges, per-device thresholds you set yourself; see [Bar ranges](https://domoticz.github.io/Machinon/docs/bar-ranges/) in the manual.
 
+![Energy Dashboard page](docs/screenshots/energy-dashboard.png)
+
+The Energy Dashboard, showing how power, gas, and water flow through your home. This page comes with Domoticz; Machinon styles it to match your color scheme.
+
+![Energy vs Weather page](docs/screenshots/energy-weather.png)
+
+The Energy vs Weather page, which compares your heating or cooling use with the outside temperature. It needs a recent Domoticz beta; stable releases up to and including 2026.4 do not have it.
+
 ![Floorplan page](docs/screenshots/floorplan.png)
 
 The Floorplan page, with live device icons and readings placed on your home's plans.
@@ -102,6 +110,10 @@ The Problem Devices page, listing every device that is currently timed out or lo
 ![Device graph](docs/screenshots/device-graph.png)
 
 A device's Log page. The colored background zones are the device's Bar Ranges, which Machinon draws on the charts as well, something the standard interface only shows on the cards.
+
+![Login page](docs/screenshots/login.png)
+
+The login page, for a Domoticz that asks people to log in.
 
 </details>
 
