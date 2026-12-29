@@ -1342,7 +1342,7 @@ function dzHubCustomColorsMount(entry) {
    (dzHubSyncSchemeSwatches keeps this in step with the picker). `anchor` is the
    swatches row the colour panel opens after. */
 function dzHubBuildColorSwatch(field, anchor) {
-    var current = (theme.color_scheme && theme.color_scheme[field.field]) || "#000000";
+    var current = dzColorsWithBase(theme.color_scheme, theme.scheme_base)[field.field];
     var built = dzBuildColorField(dzT("hub.schemes.swatches." + field.field), current, function (hex) {
         theme.color_scheme = theme.color_scheme || {};
         theme.color_scheme[field.field] = hex;
@@ -1374,17 +1374,15 @@ function dzHubSyncSchemeSwatches() {
     var hub = document.getElementById(DZ_HUB_ID);
     if (!hub) return;
     var isCustom = theme.scheme === "custom";
-    var cs = theme.color_scheme || {};
+    var cs = dzColorsWithBase(theme.color_scheme, theme.scheme_base);
     DZ_COLOR_SCHEME_FIELDS.forEach(function (field) {
         var input = hub.querySelector("#" + DZ_HUB_COLOR_INPUT_PREFIX + field.suffix);
         if (!input) return;
-        if (cs[field.field]) {
-            dzColorFieldSetValue(input, cs[field.field]);
-            /* An open panel left on the old colour would commit it straight
-               back over a reset or a preset pick. */
-            if (DZ_COLOR_FIELD_ACTIVE && DZ_COLOR_FIELD_ACTIVE.input === input) {
-                dzColorFieldPaint(input.value);
-            }
+        dzColorFieldSetValue(input, cs[field.field]);
+        /* An open panel left on the old colour would commit it straight
+           back over a reset or a preset pick. */
+        if (DZ_COLOR_FIELD_ACTIVE && DZ_COLOR_FIELD_ACTIVE.input === input) {
+            dzColorFieldPaint(input.value);
         }
         input.disabled = !isCustom;
         if (!isCustom && DZ_COLOR_FIELD_ACTIVE && DZ_COLOR_FIELD_ACTIVE.input === input) {
