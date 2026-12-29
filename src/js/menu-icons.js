@@ -1,6 +1,8 @@
-/* Core's Setup dropdown hardcodes the SAME image for several menu items in index.html:
-   images/customicons.png for Applications, Access Tokens AND Mobile Devices, and
-   images/users.png for My Profile. So in the core dropdown those items are indistinguishable.
+/* Core's menus hardcode the SAME image for several items in index.html: in the Setup
+   dropdown images/customicons.png for Applications, Access Tokens AND Mobile Devices, and
+   images/users.png for My Profile; in the main menu images/energy.png for both Energy
+   Dashboard and Energy vs Weather (the admin and the user menu each have that entry). So
+   those items are indistinguishable.
    The theme cannot edit core's index.html; instead, once the menu has rendered, repoint each
    <img> at a distinct theme icon.
 
@@ -12,7 +14,9 @@ var DROPDOWN_ICON_FIX = {
     mApplications: "images/app.png",
     mAccessTokens: "images/accesstokens.png",
     mMobile: "images/mobile.png",
-    mProfile: "images/userprofile.png"
+    mProfile: "images/userprofile.png",
+    mEnergyWeather: "images/energyweather.png",
+    mEnergyWeatherUser: "images/energyweather.png"
 };
 whenElementRenders("dropdown-icon-fix", "#mAccessTokens img", function() {
     Object.keys(DROPDOWN_ICON_FIX).forEach(function(id) {

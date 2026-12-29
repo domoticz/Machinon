@@ -244,3 +244,29 @@
 .dz-login-credit .lg-text { fill: var(--dz-body-text); }
 .dz-login-credit .lg-mark { fill: var(--dz-accent-color); }
 .dz-login-credit .lg-ring { stroke: var(--dz-widget-bg); }
+
+/* Passkey and 2FA marks: core draws the passkey view's key as an emoji (rendered by each OS's
+   emoji font) and the 2FA view's shield as a Font Awesome glyph. Both become the theme's
+   full-colour Icons8 art at 48px, where the key's thin circuit lines stay crisp (96px masters,
+   2x). Both elements carry .passkey-icon, so the element type tells them apart. */
+#canvas-login ~ .glass-container :is(div.passkey-icon, i.passkey-icon) {
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+    background: center / contain no-repeat;
+    font-size: 0;
+    color: transparent;
+}
+
+#canvas-login ~ .glass-container div.passkey-icon {
+    background-image: url(../images/machinon/passkey.png);
+}
+
+#canvas-login ~ .glass-container i.passkey-icon {
+    background-image: url(../images/machinon/twofactor.png);
+}
+
+#canvas-login ~ .glass-container i.passkey-icon::before {
+    content: none;
+}
