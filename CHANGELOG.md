@@ -4,6 +4,8 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+- The hover popup on the Energy vs Weather charts is now readable in dark mode
+
 ## [2.13.0] - 2026-12-22
 
 - On a phone or tablet, scrolling with your finger on a dimmer or blinds slider now just scrolls the page instead of changing the level; tap the slider or drag it sideways to set it

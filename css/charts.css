@@ -87,6 +87,17 @@
     color: var(--secondary-text-color) !important;
 }
 
+/* A useHTML tooltip is an HTML <div class="highcharts-tooltip"> whose one child <span>
+   carries Highcharts' inline color:#333333 and Lucida Grande font. Core's table-based
+   tooltips are reached by the td rule above; bare-span content (Energy vs Weather) only
+   through this wrapper, and without it the text stays #333 on the dark-scheme box.
+   Child combinator only: the series bullets are nested spans with their own inline
+   colour, which must survive. */
+.highcharts-tooltip > span {
+    color: var(--secondary-text-color) !important;
+    font-family: var(--dz-font-family) !important;
+}
+
 .highcharts-tooltip-box {
     fill: var(--dz-body-bg);
     fill-opacity: 0.6;
