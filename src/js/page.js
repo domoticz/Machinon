@@ -43,6 +43,7 @@ function whenElementRenders(key, selector, fn) {
 
 function locationHashChanged() {
     setPageTitle();
+    if (location.hash === "#/Login") dzLoginCredit();
     $(".current_page_item:not(:first)").removeClass("current_page_item");
     /* The query is NOT cleared here: core persists it in
        myglobals.LastSearchFilter and ScheduleLiveSearchRestore reapplies it
@@ -155,9 +156,48 @@ function setLogo() {
         if (hide) svg.style.display = "none";
         container.prepend(svg);
     };
-    if (setLogo._svg) { mount(setLogo._svg); return; }
-    setLogo._pending = setLogo._pending || fetch("images/machinon/brand/logo.svg").then(function (r) { return r.text(); });
-    setLogo._pending.then(function (t) { setLogo._svg = t; mount(t); });
+    if (dzBrandLogo.svg) { mount(dzBrandLogo.svg); return; }
+    dzBrandLogo().then(mount);
+}
+
+/* The brand wordmark's markup, fetched once and shared by the header logo and the login
+   card's credit line. Callers parse it themselves, each into its own node. */
+function dzBrandLogo() {
+    dzBrandLogo.pending = dzBrandLogo.pending || fetch("images/machinon/brand/logo.svg")
+        .then(function (r) { return r.text(); })
+        .then(function (t) { dzBrandLogo.svg = t; return t; });
+    return dzBrandLogo.pending;
+}
+
+/* Login card credit: core's Domoticz logo and title stay the headline (it is the user's own
+   server they are signing in to), with a small "styled by machinon" line under the title.
+   Core can render the login view again while the route stays #/Login (a redirect back from
+   a protected route swaps the view after the hashchange), so a one-shot waiter can land on
+   the outgoing view. Instead an observer stays armed while the route is #/Login and adds the
+   line to any title that lacks it; it disconnects on the first mutation after leaving. The
+   wordmark is inline so its parts take the scheme tokens (css/login.css). */
+function dzLoginCredit() {
+    dzBrandLogo().then(function (markup) {
+        var add = function () {
+            $("#canvas-login ~ .glass-container .login-title").each(function () {
+                if ($(this).next(".dz-login-credit").length) return;
+                var svg = document.importNode(
+                    new DOMParser().parseFromString(markup, "image/svg+xml").documentElement, true);
+                $(this).after($('<div class="dz-login-credit"></div>').text(dzT("login.styled_by")).append(svg));
+            });
+        };
+        add();
+        if (dzLoginCredit.observer) return;
+        dzLoginCredit.observer = new MutationObserver(function () {
+            if (location.hash !== "#/Login") {
+                dzLoginCredit.observer.disconnect();
+                dzLoginCredit.observer = null;
+                return;
+            }
+            add();
+        });
+        dzLoginCredit.observer.observe(document.getElementById("holder") || document.body, { childList: true, subtree: true });
+    });
 }
 
 /* The lens css/nav.css paints into the logo's O while the easter egg banner is

@@ -305,8 +305,11 @@ core; never working documents that do not ship.
 > (`DZ_COLOR_SCHEME_FIELDS` in `src/js/schemes.js`) drives the custom-colour editor; a picker
 > card previews a subset per version, `DZ_SCHEME_SWATCH_KEYS` (page, card, accent, text).
 >
-> Deliberately NOT tokenized: the login page and the offline splash (fixed brand surfaces),
-> Blockly's canvas, and the legacy dark_theme.css gradient. Everything else colour-bearing flows
+> Deliberately NOT tokenized: the offline splash (a fixed brand surface), Blockly's canvas, and
+> the legacy dark_theme.css gradient. The login page follows the active scheme like any other
+> page: core's particle canvas is hidden, card, fields and button use the tokens, and a "styled by
+> machinon" credit in the two-tone wordmark sits under core's logo and title (`css/login.css`,
+> `page.js` `dzLoginCredit`). Everything else colour-bearing flows
 > through tokens, including text on the semantic colours: red/success/warning buttons consume
 > `--dz-btn-primary-text` (`var(--dz-accent-text)`), which is white in light but `dark.css`
 > overrides `--dz-accent-text` for dark, since Blue UI Dark's accent is pale enough that white text

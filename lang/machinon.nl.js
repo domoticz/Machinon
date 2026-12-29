@@ -16,6 +16,9 @@ language = {
     copied: "Gekopieerd",
     fallback: "Kopiëren mislukt: selecteer deze tekst en kopieer hem handmatig"
   },
+  login: {
+    styled_by: "vormgegeven door"
+  },
   header: {
     mainmenu: "Hoofdmenu",
     type_to_search: "Typ om te zoeken",

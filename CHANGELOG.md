@@ -4,6 +4,8 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+- The login page uses your colour scheme's background instead of a fixed dark animation, its fields and Login button line up, and it shows "styled by machinon" under the Domoticz title
+- The Remember me tick on the login page sits centred in its box
 - The red and green axis labels and the change figure on the Energy vs Weather page keep their colour and are readable in every colour scheme
 - Compact Device tiles on the Dynamic Dashboard no longer cut off long text or alert values or push the icon out of the tile; long names and values end in "..." instead
 - On an iPhone or iPad with Domoticz over http, tapping a tile on the Setup page or Logout no longer reloads the whole app
