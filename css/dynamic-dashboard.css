@@ -341,3 +341,35 @@ html:root .dd-topbar-btn.dd-topbar-kiosk-active {
    stylesheet. */
 html:root .dd-sun-icon-rise { color: var(--dz-sun-color); }
 html:root .dd-sun-icon-set  { color: var(--dz-moon-color); }
+
+/* Compact Device tile (core 9fdcb6948, the Device widget's "Compact" option, as narrow as 2 of
+   24 columns, one 120px row). Core lays the card out as a wrapped flex row (name on top, icon
+   and value below) with !important, which the card grid in cards.css does not override, and
+   asks for a 3-line value clamp that never takes effect: the clamp needs display:-webkit-box,
+   and td#bigtext is a flex item, which computes to flow-root whatever the declaration says
+   (measured in Chromium, inline !important included). At the theme's 24px value leading a
+   Text or Alert value then ran past the tile, and, because core centres icon and value on one
+   line, pulled the icon out of the bottom with it.
+   - The name stays on one line with an ellipsis. display:block is for Firefox, which shows
+     no ellipsis on the blockified table cell otherwise.
+   - The clamp moves to the value's own <span>, which is not a flex item. Two lines fit the
+     2-column tile under the icon row; max-height backs the clamp up for Text devices, whose
+     value core wraps in an extra block. inline-box keeps the trend arrow beside the value. */
+.dd-dz-compact .dd-dz-inner table[id^="itemtable"] td#name {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dd-dz-compact .dd-dz-inner table[id^="itemtable"] td#bigtext > span {
+    display: -webkit-inline-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-width: 100%;
+    max-height: calc(2 * var(--dz-dd-compact-value-line-height));
+    overflow: hidden;
+    vertical-align: top;
+    line-height: var(--dz-dd-compact-value-line-height);
+}
