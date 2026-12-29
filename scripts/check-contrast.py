@@ -380,6 +380,15 @@ PAIRS = [
     ("warning toast tile glyph on its tile", WARN_BG, TILE_WARN, "non-text", ".dz-toast--warning .dz-toast-icon"),
     ("success button text on success button", ACCENT_TEXT, OK_BG, "normal", ".btn-success"),
     ("success button text on hover", ACCENT_TEXT, OK_HOVER, "normal", ".btn-success:hover"),
+    ("warning chip text on warning chip", ACCENT_TEXT, WARN_BG, "normal", ".label-warning (custom.css)"),
+    ("success chip text on success chip", ACCENT_TEXT, OK_BG, "normal", ".label-success (custom.css)"),
+    # .alert keeps body text on the card and shows severity only as a 4px leading edge,
+    # so each edge colour is a non-text pair against the card surface. The error edge is
+    # --dz-status-danger, which dz-tokens.css defines as --dz-accent-red (ERR_BG).
+    ("warning notice edge on card", WARN_BG, WIDGET, "non-text", ".alert (custom.css)"),
+    ("info notice edge on card", ACCENT, WIDGET, "non-text", ".alert-info (custom.css)"),
+    ("success notice edge on card", OK_BG, WIDGET, "non-text", ".alert-success (custom.css)"),
+    ("error notice edge on card", ERR_BG, WIDGET, "non-text", ".alert-error, #restorecontent .glass-alert-danger (custom.css)"),
     ("success toast tile glyph on its tile", OK_BG, TILE_OK, "non-text", ".dz-toast--success .dz-toast-icon"),
     ("danger button text on danger button", ACCENT_TEXT, ERR_BG, "normal", ".btn-danger"),
     ("danger button text on hover", ACCENT_TEXT, ERR_HOVER, "normal", ".btn-danger:hover"),
