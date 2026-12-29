@@ -1595,7 +1595,7 @@ the spacing-token migration in [Spacing](#spacing) lands.
 
 ### Dash2 Card Density
 
-Four density rules fit the Machinon device card, and its widgets, into the Dynamic Dashboard's
+Five density rules fit the Machinon device card, and its widgets, into the Dynamic Dashboard's
 fixed-height GridStack cell:
 
 1. **Stretch to the cell.** The card's grid rows compress into the cell's definite height
@@ -1615,6 +1615,10 @@ fixed-height GridStack cell:
    strip (the safe fallback, and what an unsupported browser degrades to), and a
    `@container (min-width: 200px)` / `(min-width: 220px)` pair moves it beside the icons once
    the tile is wide enough (double-icon / triple-icon variants; `css/cards.css`).
+5. **Compact tiles fit one row.** Core's compact Device tile (as narrow as 2 of 24 columns)
+   keeps its own flex layout; the theme puts the name on one line with an ellipsis and clamps
+   the value to two lines at `--dz-dd-compact-value-line-height`, so a Text or Alert value never
+   runs out of the 120px tile or pushes the icon out (`css/dynamic-dashboard.css`).
 
 The Quick Stats widget also gets a compact single-column row list under
 `@container (max-width: 340px)`, and `css/dynamic-dashboard.css` counters a stray Bootstrap 2
@@ -1818,7 +1822,7 @@ comments in `dz-tokens.css`.
 | `--dz-card-dash2-slider-left-double` | 121px | Dynamic Dashboard blinds slider, wide placement (2-icon) |
 | `--dz-card-dash2-slider-left-triple` | 139px | Dynamic Dashboard blinds slider, wide placement (3-icon) |
 
-**Name / bigtext / bar gauge / value region** (9 tokens):
+**Name / bigtext / bar gauge / value region** (10 tokens):
 
 | Token | Value | Notes |
 |-------|-------|-------|
@@ -1826,6 +1830,7 @@ comments in `dz-tokens.css`.
 | `--dz-card-tooltip-gap` | 4px | Name-description tooltip offset (`margin-top`) |
 | `--dz-card-tooltip-pad` | 6px 10px | Tooltip padding |
 | `--dz-card-value-line-height` | 24px | `#bigtext` line-height. DERIVED: the measured glyph box of `--dz-text-lg` in Inter (16->19, 18->22, 20->24, 22->26); a line-height below the font size makes the text overrun its own line box. Re-derive whenever the value size changes |
+| `--dz-dd-compact-value-line-height` | 19px | Compact Dash2 tile value (`#bigtext > span`) line-height: the 16px row of the table above, since core forces that tile's value to 16px |
 | `--dz-card-bar-height` | 4px | Bar-ranges gauge height |
 | `--dz-card-lastupdate-pad-right` | 50px | `#lastupdate` right padding on the device pages, where the strip it reserves holds the card's Log/Timers controls (wider than the 20px family below - verified, not a typo). Both dashboards render no such controls and drop to `--dz-card-space-2xl`, the edge `#status` already uses: `#dashcontent` in `dashboard_show_last_update.css`, the widget cards in `dynamic-dashboard.css` (issue #211) |
 | `--dz-card-meta-line-height` | 14px | `#type`/`#lastupdate` line-height; see Text Hierarchy |

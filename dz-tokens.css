@@ -386,6 +386,10 @@
        Current value (24px) matches the 20px --dz-text-lg via that table. */
     --dz-card-value-line-height: 24px;
 
+    /* Dynamic Dashboard compact Device tile (core 9fdcb6948): core forces the value to 16px
+       (!important), so its line box is the 16px row of the table above. */
+    --dz-dd-compact-value-line-height: 19px;
+
     /* Bar-ranges gauge (core <dz-bar>, drawn along the card's top edge) */
     --dz-card-bar-height: 4px;
 
