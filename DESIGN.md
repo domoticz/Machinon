@@ -361,6 +361,8 @@ core; never working documents that do not ship.
 | `--dz-status-danger` | alias of `--dz-accent-red` | (follows) | Status fills: danger tier (battery empty bar) |
 | `--dz-status-warn` | alias of `--dz-btn-warning-bg` | (follows) | Status fills: warning tier (battery half bar) |
 | `--dz-status-ok` | alias of `--dz-btn-success-bg` | (follows) | Status fills: healthy tier (battery base/full bar) |
+| `--dz-text-danger` | alias of `--dz-accent-red`, raised to 4.5:1 on the card if needed | (follows) | Red drawn as text: a rise in usage, a red-keyed chart axis |
+| `--dz-text-ok` | alias of `--dz-btn-success-bg`, raised to 4.5:1 on the card if needed | (follows) | Green drawn as text: a drop in usage, a green-keyed chart axis |
 
 Derived tokens (`--dz-panel-bg`, `--dz-border-color`, `--dz-table-*`, `--dz-btn-*`, `--dz-input-*`,
 `--dz-modal-*`, and the rest of core's `--dz-widget-*` contract from `css/variables.css` -

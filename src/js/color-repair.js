@@ -36,6 +36,11 @@
 var DZ_REPAIR_TARGET_STATUS = 4.0;
 var DZ_REPAIR_TARGET_IDENTITY = 3.2;
 
+/* A semantic colour drawn AS TEXT (a change shown in red or green, a chart axis
+   labelled in its series colour) is text, so it aims at the 4.5:1 AA floor of
+   SC 1.4.3 itself rather than at a non-text target. */
+var DZ_REPAIR_TARGET_TEXT = 4.5;
+
 /* The toast tile aims at the bare 3:1 non-text floor, NOT at the card's 4.0.
    Measured: at 4.0 a mid-toned navbar has no solution in the hue at all, so the
    solve gives up and returns the unrepaired value - i.e. asking for more than

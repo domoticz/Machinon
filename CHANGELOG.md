@@ -4,6 +4,7 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+- The red and green axis labels and the change figure on the Energy vs Weather page keep their colour and are readable in every colour scheme
 - Compact Device tiles on the Dynamic Dashboard no longer cut off long text or alert values or push the icon out of the tile; long names and values end in "..." instead
 - On an iPhone or iPad with Domoticz over http, tapping a tile on the Setup page or Logout no longer reloads the whole app
 - On the Restore Database page in light mode, the file label, the chosen file name and the progress bar are now readable, and an error now looks like the rest of the theme

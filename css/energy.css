@@ -185,3 +185,15 @@ html:root .dd-house-modal .modal-content {
 html:root :is(#housepanel, .dd-house-modal) .hp-nav {
     border-color: var(--dz-border-color);
 }
+
+/* Energy vs Weather "Compared to" tile: core paints the change red (more usage) or green
+   (less) with an inline ng-style hex that is not text-grade on a light card (#43a047 ~3:1 on
+   white). The theme's repaired text red and green keep the meaning at 4.5:1. Matched on core's
+   inline colour; any other value keeps core's styling. Inline style, so only !important wins. */
+#energyweathercontent .ew-tile h3[style*="229, 57, 53"] {
+    color: var(--dz-text-danger) !important;
+}
+
+#energyweathercontent .ew-tile h3[style*="67, 160, 71"] {
+    color: var(--dz-text-ok) !important;
+}
