@@ -4,6 +4,8 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-12-29
+
 - A search carried over from another page now filters the Dynamic Dashboard too, and the Dynamic Dashboard says so when nothing matches
 - The Energy vs Weather widget on the Dynamic Dashboard shows all its text at its smallest size, and its change figure is readable in light mode
 - The dropdowns on the Energy vs Weather page follow the theme in light and dark mode, and dates in its table stay on one line on phones
