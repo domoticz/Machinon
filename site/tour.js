@@ -6,8 +6,8 @@
   to it so each file stays small: app.js owns the scheme picker, the scroll
   reveal and the copy buttons, this owns the hero.
 
-  TWO SLIDE SETS, ONE MACHINE. Below 768px the hero shows PHONE_SLIDES, six
-  real 390x844 phone captures; above it, SLIDES, eight 1440x900 desktop ones.
+  TWO SLIDE SETS, ONE MACHINE. Below 768px the hero shows PHONE_SLIDES, real
+  390x844 phone captures; above it, SLIDES, 1440x900 desktop ones.
   This is not a nicety: a 1440px capture inside a 360px hero paints at 24% of
   native and reads as grey mush, which is why the phone showed a single
   screenshot and no rotation before this set existed. Everything else (the
@@ -15,7 +15,7 @@
   applyForm() switches sets when the breakpoint is crossed.
 
   HOW THE SOURCES RESOLVE. Two rules, not one, because captures cost repo
-  weight and only the first desktop slide is worth eight of them:
+  weight and only the first desktop slide is worth one per scheme:
     - The desktop Dashboard slide has a capture per scheme, so the picker
       changes the hero exactly on the slide that loads first and that visitors
       experiment on.
@@ -55,6 +55,10 @@
           light: 'docs/screenshots/weather.png', dark: 'docs/screenshots/weather-dark.png' },
         { name: 'Utility', caption: 'Utility, energy, water and gas with bar ranges',
           light: 'docs/screenshots/utility.png', dark: 'docs/screenshots/utility-dark.png' },
+        { name: 'Energy Dashboard', caption: 'Energy Dashboard, where your power comes from and goes',
+          light: 'docs/screenshots/energy-dashboard.png', dark: 'docs/screenshots/energy-dashboard-dark.png' },
+        { name: 'Energy vs Weather', caption: 'Energy vs Weather, your usage next to the temperature',
+          light: 'docs/screenshots/energy-weather.png', dark: 'docs/screenshots/energy-weather-dark.png' },
         { name: 'Device log', caption: 'Device log, history charted per device',
           light: 'docs/screenshots/device-graph.png', dark: 'docs/screenshots/device-graph-dark.png' },
         { name: 'Theme Hub', caption: 'Theme Hub, every theme setting on one page',
@@ -70,10 +74,10 @@
        because "The Compact dashboard page on a phone" is not a sentence a
        template produces well.
 
-       Six, not eight: Floorplan and Theme Hub are the two desktop slides with
-       no phone story worth a first impression (the floorplan wants width, the
-       hub is a settings page). The #mobile section further down the page
-       carries the same six captures as a static grid.
+       Not every desktop slide has a phone twin: the floorplan and the energy
+       pages want width, and the Theme Hub is a settings page. The #mobile
+       section further down the page carries the same captures as a static
+       grid.
 
        Paths are literal strings on purpose: scripts/check-site.py parses this
        file to prove every one of them exists and that no slide is missing its
@@ -257,9 +261,9 @@
     }
 
     /* Rebuilt rather than built once, because the two slide sets are different
-       lengths: eight dots for six phone slides would leave two that steer to
-       nothing. Cheap enough to redo wholesale (at most eight buttons, only on
-       init and on a breakpoint crossing) that diffing would be the more
+       lengths: keeping the desktop dots for the shorter phone set would leave
+       some that steer to nothing. Cheap enough to redo wholesale (a handful of
+       buttons, only on init and on a breakpoint crossing) that diffing would be the more
        fragile choice. */
     function rebuildDots(host) {
         var set = slides();

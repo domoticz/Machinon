@@ -251,7 +251,7 @@ setting; see [Theme Hub](theme-hub.md#personal-settings-versus-shared-settings).
 <div class="grid" markdown>
 
 <figure markdown="span">
-![Step 1 of the theme wizard: picking a color](screenshots/theme-wizard-step1.png){ width="768" height="513" loading=lazy }
+![Step 1 of the theme wizard: picking a color](screenshots/theme-wizard-step1.png){ width="768" height="483" loading=lazy }
 <figcaption>1. Pick a color</figcaption>
 </figure>
 
