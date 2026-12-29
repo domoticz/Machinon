@@ -634,6 +634,10 @@ not a fix. 18cqi gives 21.3px, the largest that fits.
 card rather than one centred number. Capping only the value missed it: at full width the right
 column ran 5px past the card edge and lost `54.6 V` to `overflow: hidden`.
 
+The Energy vs Weather card lowers `--dz-text-widget-value` to `min(1.9em, 11.5cqi)` for itself: its
+value carries the unit and "/ DD" on one line, and a second line would not fit at the widget's
+smallest size.
+
 Separately, `--dz-widget-sunpv` is defined in `dz-tokens.css` because **core uses it twice and
 defines it nowhere** (`energy-dashboard.html:186`, `battery-status.html:59`). An unresolved `var()`
 with no fallback is invalid at computed-value time, and `color` inherits, so that line rendered

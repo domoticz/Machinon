@@ -4,6 +4,11 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+- A search carried over from another page now filters the Dynamic Dashboard too, and the Dynamic Dashboard says so when nothing matches
+- The Energy vs Weather widget on the Dynamic Dashboard shows all its text at its smallest size, and its change figure is readable in light mode
+- The dropdowns on the Energy vs Weather page follow the theme in light and dark mode, and dates in its table stay on one line on phones
+- On a phone, the delete button of a heat pump or airco meter in the Energy Dashboard settings is no longer off the screen
+- The Evohome mode icon no longer drops when you hover over it
 - Energy vs Weather has its own icon in the menu and on the Setup page, instead of the Energy Dashboard one
 - The login page's passkey and two-factor views show Machinon icons instead of an emoji key and a plain shield
 - The login page uses your colour scheme's background instead of a fixed dark animation, its fields and Login button line up, and it shows "styled by machinon" under the Domoticz title
