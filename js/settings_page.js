@@ -217,14 +217,19 @@ if (mSettings.length > 0) {
         // hand instead ("#/Logout", not core's bare "#Logout") for the same reason:
         // /Logout is a registered Angular route, and the bare form desyncs from it
         // the same way #Devices did (see normalizeRouteHash's comment).
-        $("#machinoSettings ul.mHeaderBtn").append('<li class="btn btn-danger" onclick="javascript:SwitchLayout(\'Restart\')"><i class="ion-ios-refresh"></i><div data-i18n="Restart System">Restart System</div></li><li class="btn btn-danger" onclick="javascript:SwitchLayout(\'Shutdown\')"><i class="ion-ios-power"></i><div data-i18n="Shutdown System">Shutdown System</div></li><li class="btn btn-danger" onclick="location.href=\'#/Logout\'"><i class="ion-ios-log-out"></i><div data-i18n="Logout">Logout</div></li>');
+        $("#machinoSettings ul.mHeaderBtn").append('<li class="btn btn-danger" onclick="javascript:SwitchLayout(\'Restart\')"><i class="ion-ios-refresh"></i><div data-i18n="Restart System">Restart System</div></li><li class="btn btn-danger" onclick="javascript:SwitchLayout(\'Shutdown\')"><i class="ion-ios-power"></i><div data-i18n="Shutdown System">Shutdown System</div></li><li class="btn btn-danger" onclick="dzThemeNavigate(\'#/Logout\')"><i class="ion-ios-log-out"></i><div data-i18n="Logout">Logout</div></li>');
 
         const grid = $("#machinoSettings ul.machinon_ul");
         harvestMenu(mSettings.children("ul")).forEach(function (entry) {
             grid.append(entry.links ? buildDropdownTile(entry) : buildTile(entry));
         });
+        // In-app routes go through dzThemeNavigate: on iOS/iPadOS 27 over http core routes by
+        // pushState, because a fragment navigation there reloads the whole app. A target that
+        // is a real page (Security Panel's "secpanel/index.html#...") still loads as one.
         grid.on("click", "li[data-target]", function () {
-            location.href = $(this).attr("data-target");
+            const target = $(this).attr("data-target");
+            if (target.indexOf("#/") === 0) dzThemeNavigate(target);
+            else location.href = target;
         });
 
         $("#machinoSettings").i18n();
