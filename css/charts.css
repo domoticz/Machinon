@@ -46,6 +46,21 @@
     font-family: var(--dz-font-family) !important;
 }
 
+/* Energy vs Weather labels its Degree Days axis in red and its temperature axis in green,
+   the colours of their series (EnergyWeatherController.js, Highcharts inline style), which is
+   how a reader tells up to four y-axes apart. The grey rule above would flatten that key, and
+   core's own hex is not text-grade on a light card (#43a047 is ~3:1 on white), so those two
+   axes take the theme's repaired text red and green instead. Matched on core's inline colour
+   (identical serialisation in Chromium and Firefox): if core changes it, the axis falls back
+   to the grey above, never to an unreadable colour. */
+#ewCombined :is(.highcharts-axis-title, .highcharts-axis-labels text)[style*="229, 57, 53"] {
+    fill: var(--dz-text-danger) !important;
+}
+
+#ewCombined :is(.highcharts-axis-title, .highcharts-axis-labels text)[style*="67, 160, 71"] {
+    fill: var(--dz-text-ok) !important;
+}
+
 /* Chart text sizes: core ships Highcharts 12.5.0, whose defaults are em-based (the bundle
    carries fontSize:"0.8em" x10, "0.7em" x2, "0.6em" x1) resolved against the chart root's
    16px, and core's own Highcharts.setOptions (www/app/app.js) adds px overrides for

@@ -453,7 +453,7 @@ function dzLoadPaintRecord() {
    the repaired fixed colours (scheme.js), the same set dzPaintState clears,
    so a record never carries a name the next paint would not remove. */
 function dzPaintTokenNames() {
-    var names = DZ_CUSTOM_TOKENS.concat(DZ_REPAIR_IDENTITY);
+    var names = DZ_CUSTOM_TOKENS.concat(DZ_REPAIR_IDENTITY, DZ_REPAIR_TEXT);
     DZ_REPAIR_STATUS.forEach(function (name) {
         names.push("--dz-status-" + name + "-values", "--dz-toast-severity-" + name);
     });

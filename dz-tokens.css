@@ -120,6 +120,13 @@
     --dz-status-danger: var(--dz-accent-red);
     --dz-status-warn:   var(--dz-btn-warning-bg);
     --dz-status-ok:     var(--dz-btn-success-bg);
+    /* Semantic TEXT colours: red and green drawn as text (a value that went up or
+       down, a chart axis labelled in its series colour). Same aliases as the
+       fills above, but text needs 4.5:1, which a fill does not, so
+       src/js/scheme.js repairs these on the active card where a scheme's fill
+       falls short (gruvbox) and leaves them untouched everywhere else. */
+    --dz-text-danger: var(--dz-accent-red);
+    --dz-text-ok:     var(--dz-btn-success-bg);
     /* ---- Semantic IDENTITY colours (light) ----------------------------------
        Gas is orange because gas is orange; water is blue because water is blue.
        These are not palette choices a user makes, which is why they are NOT

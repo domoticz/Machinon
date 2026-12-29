@@ -145,3 +145,50 @@ test("repair is idempotent", () => {
     const twice = G.dzRepairAgainstSurface(once, card, G.DZ_REPAIR_TARGET_STATUS);
     assert.equal(twice, once);
 });
+
+/* Text-grade red and green (--dz-text-danger / --dz-text-ok): every shipped
+   scheme's error and success colour on its own card, read from the same files
+   the theme paints from, so a retuned scheme is covered without editing here.
+   The two bases come from dz-tokens.css / dark.css. */
+function shippedTextPairs() {
+    const pairs = {
+        "machinon-light": { card: "#ffffff", error: "#992f2b", success: "#306b30" },
+        "machinon-dark": { card: "#18202b", error: "#fa5d57", success: "#73d173" },
+    };
+    const index = JSON.parse(readFileSync(join(ROOT, "schemes", "index.json"), "utf8"));
+    for (const id of index) {
+        const c = JSON.parse(readFileSync(join(ROOT, "schemes", id + ".json"), "utf8")).colors;
+        pairs[id] = { card: c.item, error: c.error, success: c.success };
+    }
+    return pairs;
+}
+
+test("text red and green reach 4.5:1 on every shipped card", () => {
+    for (const [id, p] of Object.entries(shippedTextPairs())) {
+        for (const role of ["error", "success"]) {
+            const out = G.dzRepairAgainstSurface(p[role], p.card, G.DZ_REPAIR_TARGET_TEXT);
+            const ratio = G.dzContrastRatio(out, p.card);
+            assert.ok(ratio >= G.DZ_REPAIR_TARGET_TEXT - 0.02,
+                `${id} ${role}: ${out} on ${p.card} = ${ratio.toFixed(2)}`);
+        }
+    }
+});
+
+test("a text colour that already passes is left exactly as the scheme set it", () => {
+    let untouched = 0, moved = [];
+    for (const [id, p] of Object.entries(shippedTextPairs())) {
+        for (const role of ["error", "success"]) {
+            const out = G.dzRepairAgainstSurface(p[role], p.card, G.DZ_REPAIR_TARGET_TEXT);
+            if (G.dzContrastRatio(p[role], p.card) >= G.DZ_REPAIR_TARGET_TEXT) {
+                assert.equal(out.toLowerCase(), p[role].toLowerCase(), `${id} ${role} moved although it passed`);
+                untouched++;
+            } else {
+                moved.push(`${id} ${role}`);
+            }
+        }
+    }
+    /* The measured state when the tokens were introduced: only gruvbox falls
+       short, once per side. A new entry here means a scheme changed. */
+    assert.deepEqual(moved.sort(), ["gruvbox-dark error", "gruvbox-light success"]);
+    assert.ok(untouched > 0);
+});

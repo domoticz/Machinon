@@ -83,6 +83,10 @@ var DZ_REPAIR_IDENTITY = [
     '--dz-widget-energy-water', '--dz-widget-energy-price', '--dz-widget-energy-grid',
     '--dz-sun-color', '--dz-moon-color'
 ];
+/* Text-grade red and green (dz-tokens.css): they default to the scheme's error
+   and success fills, which clear 4.5:1 as text on most cards but not on every
+   one (gruvbox: 3.92 red on its dark card, 4.16 green on its light one). */
+var DZ_REPAIR_TEXT = ['--dz-text-danger', '--dz-text-ok'];
 
 function repairFixedColors() {
     if (typeof dzRepairAgainstSurface !== 'function') { return; }
@@ -116,6 +120,13 @@ function repairFixedColors() {
         var value = dzCssColorToHex(read(token));
         if (!value) { continue; }
         html.style.setProperty(token, dzRepairAgainstSurface(value, card, DZ_REPAIR_TARGET_IDENTITY));
+    }
+
+    for (var k = 0; k < DZ_REPAIR_TEXT.length; k++) {
+        var textToken = DZ_REPAIR_TEXT[k];
+        var textValue = dzCssColorToHex(read(textToken));
+        if (!textValue) { continue; }
+        html.style.setProperty(textToken, dzRepairAgainstSurface(textValue, card, DZ_REPAIR_TARGET_TEXT));
     }
 }
 
@@ -264,6 +275,7 @@ function clearCustomColorScheme() {
         s.removeProperty('--dz-toast-severity-' + DZ_REPAIR_STATUS[j]);
     }
     for (var k = 0; k < DZ_REPAIR_IDENTITY.length; k++) { s.removeProperty(DZ_REPAIR_IDENTITY[k]); }
+    for (var t = 0; t < DZ_REPAIR_TEXT.length; t++) { s.removeProperty(DZ_REPAIR_TEXT[t]); }
 }
 
 // Apply the user's card width settings as --dz-card-* overrides on <html> (consumed by the
