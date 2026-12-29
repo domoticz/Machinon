@@ -4,6 +4,8 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+- Energy vs Weather has its own icon in the menu and on the Setup page, instead of the Energy Dashboard one
+- The login page's passkey and two-factor views show Machinon icons instead of an emoji key and a plain shield
 - The login page uses your colour scheme's background instead of a fixed dark animation, its fields and Login button line up, and it shows "styled by machinon" under the Domoticz title
 - The Remember me tick on the login page sits centred in its box
 - The red and green axis labels and the change figure on the Energy vs Weather page keep their colour and are readable in every colour scheme

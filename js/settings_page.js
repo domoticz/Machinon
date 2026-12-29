@@ -65,6 +65,7 @@ if (mSettings.length > 0) {
         "#Devices": "devices.png",
         "#Setup": "setup.png",
         "#Energy": "energy.png",
+        "#EnergyWeather": "energyweather.png",
         "#Update": "update.png",
         "#Cam": "cam.png",
         "#Users": "users.png",
