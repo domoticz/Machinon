@@ -163,3 +163,25 @@ html:not([data-dz-scheme="dark"]) #emain svg text:is([opacity="0.7"], [opacity="
     fill: var(--secondary-text-color) !important;
     opacity: 1;
 }
+
+/* House consumption panel (#/Energy, click the house circle) and its Dynamic Dashboard twin
+   (.dd-house-modal, opened from the Energy and Self-sufficiency widgets). Core gives both a
+   fixed navy surface, white text and white 0.4 nav-button edges, in the view's <style> and in
+   a <style> houseBalance.service.js injects, both after the theme. The chart inside is themed
+   by charts.css (background on --dz-widget-bg, axis and legend text on
+   --secondary-text-color), so in light schemes a white chart sat inside the navy panel and
+   the dialog turned light (custom.css .modal-content) under white text. The panel joins the
+   theme instead; core's magenta house border is the house circle's colour and stays.
+   html:root outranks the later core rules without !important. */
+html:root #housepanel {
+    background: var(--dz-widget-bg);
+    color: var(--dz-body-text);
+}
+
+html:root .dd-house-modal .modal-content {
+    color: var(--dz-body-text);
+}
+
+html:root :is(#housepanel, .dd-house-modal) .hp-nav {
+    border-color: var(--dz-border-color);
+}

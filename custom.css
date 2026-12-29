@@ -148,6 +148,62 @@ h4,
 	background: var(--dz-widget-bg);
 	border-radius: 6px;
 }
+
+/* Database restore page (#/RestoreDatabase). Core styles its file picker, progress bar and
+   error box for a dark glass card (white label and file name, white dashed edge, pink error
+   text: style.css .glass-file-input / .glass-progress* / .glass-alert-danger, plus the view's
+   own <style> block). On the themed .glass-card above that is white on white in light
+   schemes. The view's <style> loads after the theme, so every rule is scoped under
+   #restorecontent to outrank it without !important. */
+#restorecontent .glass-file-input label,
+#restorecontent .glass-file-input input[type="file"] {
+	color: var(--dz-body-text);
+}
+
+#restorecontent .glass-drop-zone {
+	border-color: var(--dz-border-color);
+}
+
+#restorecontent .glass-drop-zone:hover,
+#restorecontent .glass-drop-zone.drag-over {
+	border-color: var(--dz-accent-color);
+}
+
+#restorecontent .glass-drop-zone.drag-over {
+	background: rgba(var(--dz-accent-values), 0.08);
+}
+
+#restorecontent .restore-selected-file i {
+	color: var(--dz-accent-color);
+}
+
+#restorecontent .glass-progress {
+	background: var(--dz-input-bg);
+	border-color: var(--dz-border-color);
+}
+
+/* Bar text pairs are the guarded button pairs: accent and warning fills under
+   --dz-btn-primary-text, the same as .btn-primary and .btn-warning. */
+#restorecontent .glass-progress-info {
+	background: var(--dz-accent-color);
+	box-shadow: none;
+	color: var(--dz-btn-primary-text);
+}
+
+#restorecontent .glass-progress-warning {
+	background: var(--dz-btn-warning-bg);
+	box-shadow: none;
+	color: var(--dz-btn-primary-text);
+}
+
+/* Same notice language as .alert: body text on the card, severity on the leading edge. */
+#restorecontent .glass-alert-danger {
+	background: var(--dz-widget-bg);
+	border: 0;
+	border-left: 4px solid var(--dz-status-danger);
+	border-radius: var(--dz-widget-border-radius);
+	color: var(--dz-body-text);
+}
 .version-badge {
     color: var(--dz-body-text) !important;
     /* Retint the glass gradient/glow to the active scheme's accent instead of a
@@ -526,6 +582,56 @@ div#hardwarecontent,div#cameracontent,div#devicecontent,div#logcontent {
 .badge-important {
     background-color: #b94a48;
     color: #ffffff;
+}
+
+/* Status chips (Shelly local hardware: Auth Required / Added). The .label rule above would
+   flatten them to the accent colour; these reuse the guarded warning and success button
+   pairs, so the chips match .btn-warning / .btn-success in every scheme. .label-info keeps
+   the accent, which already is the info colour (--dz-btn-info-bg). */
+.label-warning,
+.badge-warning {
+    background-color: var(--dz-btn-warning-bg);
+    color: var(--dz-btn-primary-text);
+}
+
+.label-success,
+.badge-success {
+    background-color: var(--dz-btn-success-bg);
+    color: var(--dz-btn-primary-text);
+}
+
+/* Bootstrap notices (.alert): core's bootstrap.css paints every variant the same pale
+   #fcf8e3 with #c09853 text (2.5:1) and marks background, border, colour and text-shadow
+   !important, so only !important replaces them. Toast language: body text on the card
+   surface, so AA rides on the guarded text-on-card pair, and the severity shows only on the
+   leading edge (a non-text 3:1 pair per severity in check-contrast.py). Bootstrap's default
+   .alert is its warning; core uses .alert-info (Energy vs Weather) and .alert-warning
+   (Shelly) as well. */
+.alert {
+    --dz-alert-severity: var(--dz-btn-warning-bg);
+    background-color: var(--dz-widget-bg) !important;
+    border: 0 !important;
+    border-left: 4px solid var(--dz-alert-severity) !important;
+    border-radius: var(--dz-widget-border-radius);
+    text-shadow: none !important;
+}
+
+.alert,
+.alert h4 {
+    color: var(--dz-body-text) !important;
+}
+
+.alert-info {
+    --dz-alert-severity: var(--dz-accent-color);
+}
+
+.alert-success {
+    --dz-alert-severity: var(--dz-btn-success-bg);
+}
+
+.alert-error,
+.alert-danger {
+    --dz-alert-severity: var(--dz-status-danger);
 }
 
 .ui-dialog {
