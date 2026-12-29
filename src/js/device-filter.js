@@ -54,6 +54,9 @@ var dzActiveFilter = null;
    device_update path re-reads nothing. */
 var dzFilterGeneration = 0;
 
+/* The query dzActiveFilter was built from, or "". */
+var dzActiveQuery = "";
+
 function dzFilterCards() {
     var root = document.querySelector(".dd-grid");
     if (!root) { return []; }
@@ -87,6 +90,7 @@ function dzApplyDeviceFilter(predicate) {
 
 function dzClearDeviceFilter() {
     dzActiveFilter = null;
+    dzActiveQuery = "";
     var cards = dzFilterCards();
     cards.forEach(function (card) {
         var wasHidden = card.classList.contains(DZ_FILTER_HIDDEN) || card.style.display === "none";
@@ -95,7 +99,7 @@ function dzClearDeviceFilter() {
            (js/domoticz.js) runs on the same keystroke and writes its own inline
            display:none on non-matching .itemBlock elements. Its restore path for
            an EMPTY query only runs when $('.devicesList').hasClass(
-           'devicesListFiltered'), a container class Dash2 never carries, so that
+           'devicesListSearchFiltered'), a container class Dash2 never carries, so that
            inline style is left behind permanently once WatchLiveSearch has ever
            hidden a card here. Removing it is this function's job: the class
            toggle above is not enough to undo a plain inline style core wrote
@@ -113,8 +117,8 @@ function dzClearDeviceFilter() {
 
     /* Dash2 only, and a correction rather than a race. Core paints the result
        badge from $('.liveSearchShown').length and strips that class only inside
-       the branch it gates on $('.devicesList').hasClass('devicesListFiltered');
-       Dash2 renders no .devicesList, so on this surface the class outlives every
+       the branch it gates on
+       $('.devicesList').hasClass('devicesListSearchFiltered'); Dash2 renders no .devicesList, so on this surface the class outlives every
        clear, and the badge keeps counting the cards of a query that is no longer
        in the box. Stripping the class is what core's own restore branch would
        have done, and it keeps the NEXT query's count honest; the repaint is
@@ -222,6 +226,27 @@ function dzFilterCameras(query) {
     if (typeof _tbDisplayResults === "function") { _tbDisplayResults(count || phrase.length, count); }
 }
 
+/* Applies a query typed on another page to the Dynamic Dashboard's cards. Core
+   restores a query only from its page controllers (ScheduleLiveSearchRestore),
+   and the Dynamic Dashboard's controller never asks for it. Runs whenever the
+   DOM settles rather than once per route change, because widgets render one by
+   one and switching dashboards replaces the cards without a route change.
+   Triggering "change" sends the query through core's engine as well, which
+   writes the result count. It settles after one trigger: every card then carries
+   the current generation. */
+function dzCarryDashboardSearch() {
+    var input = document.getElementById("searchInput");
+    if (!input || !input.value) { return; }
+    var search = document.getElementById("search");
+    if (search && search.classList.contains("readonly")) { return; }
+    var cards = dzFilterCards();
+    if (!cards.length) { return; }
+    var current = dzActiveQuery === input.value && cards.every(function (card) {
+        return card.dzSearchGeneration === dzFilterGeneration;
+    });
+    if (!current) { $(input).trigger("change"); }
+}
+
 function dzWireDashboardSearch() {
     $(document).on("keyup change", "#searchInput", function () {
         var value = this.value;
@@ -248,10 +273,11 @@ function dzWireDashboardSearch() {
         }
         /* Narrowing stays Dash2-only: dzFilterCards() is empty on every
            other page, so arming a predicate there would have nothing to
-           run against until the user is back on Dash2 anyway, and core's
-           own restore re-fires this same handler with the persisted,
-           non-empty value once they arrive. */
+           run against until the user is back on Dash2 anyway, where
+           dzCarryDashboardSearch re-fires this same handler. */
         if (!dzFilterCards().length) { return; }
+        dzActiveQuery = value;
         dzApplyDeviceFilter(dzDashboardSearchPredicate(value));
     });
+    dzOnDomSettled(dzCarryDashboardSearch);
 }

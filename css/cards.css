@@ -1395,6 +1395,13 @@ body table#itemtable tr > .options {
     filter: saturate(1.12) brightness(1.05);
 }
 
+/* Core centres the Evohome mode icon with a translate, so "no movement" there means
+   keeping it. */
+.item #img .evoimg img:is(:hover, :focus-visible),
+.item #img .evoimgnorm img:is(:hover, :focus-visible) {
+    transform: translateY(-50%);
+}
+
 /* item with button group */
 #type .btn-group,
 .input .btn-group {

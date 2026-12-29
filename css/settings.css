@@ -319,6 +319,13 @@ ul.machinon_ul li {
         width: auto !important;
     }
 
+    /* Core gives the airco meter rows an inline 380px, which puts their delete button past
+       the right edge of a phone. */
+    #EAircoList,
+    #EAircoList .eairco-row {
+        max-width: calc(100vw - 170px);
+    }
+
     code {
         white-space: normal;
     }

@@ -50,8 +50,9 @@ function dzSearchEmptyUpdate() {
     /* The page's content container, not merely the first child: several pages
        park hidden dialogs and log panels (#dialog-renameselectorlevel,
        #percentagelog, ...) ahead of or beside it. devices.js swaps its class
-       .container -> .container-fluid after render, so accept either. */
-    var view = document.querySelector("#main-view > .container-fluid, #main-view > .container");
+       .container -> .container-fluid after render, so accept either. The Dynamic
+       Dashboard has neither, only its own .dd-page. */
+    var view = document.querySelector("#main-view > .container-fluid, #main-view > .container, #main-view > .dd-page");
     if (!empty || !view) {
         if (existing) existing.parentNode.removeChild(existing);
         return;
@@ -70,7 +71,9 @@ function dzSearchEmptyUpdate() {
         clear.textContent = dzT("header.clear_search");
         clear.addEventListener("click", function () { if (dzSearchClear) dzSearchClear(); });
         existing.appendChild(clear);
-        view.insertBefore(existing, view.firstChild);
+        /* Below the Dynamic Dashboard's own bars, at the top everywhere else. */
+        var bars = view.querySelectorAll(":scope > .dd-topbar, :scope > .dd-toolbar, :scope > .dd-design-bar");
+        view.insertBefore(existing, bars.length ? bars[bars.length - 1].nextSibling : view.firstChild);
     }
     /* textContent: the query is whatever the user typed. */
     existing.querySelector(".dz-search-empty-text").textContent = dzT("header.search_no_match", { query: query });

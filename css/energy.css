@@ -197,3 +197,22 @@ html:root :is(#housepanel, .dd-house-modal) .hp-nav {
 #energyweathercontent .ew-tile h3[style*="67, 160, 71"] {
     color: var(--dz-text-ok) !important;
 }
+
+/* Core leaves these controls without the ui-corner-all class the theme's form styling
+   hangs on, so they would keep the browser's own light look in dark mode. */
+#energyweathercontent .ew-field :is(select, input[type="number"]) {
+    background: transparent;
+    color: var(--dz-text-secondary);
+    border: 0;
+    border-bottom: 1px solid var(--dz-accent-color);
+}
+
+#energyweathercontent .ew-field option {
+    background: var(--dz-menu-bg);
+    color: var(--dz-body-text);
+}
+
+/* Phone: "2026-10-28" breaks at its hyphens in Chromium. */
+#energyweathercontent .myrighttable td {
+    white-space: nowrap;
+}
