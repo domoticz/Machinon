@@ -13,6 +13,9 @@ language = {
     copied: "Kopiert",
     fallback: "Kopieren fehlgeschlagen: Text markieren und manuell kopieren"
   },
+  login: {
+    styled_by: "gestaltet von"
+  },
   header: {
     mainmenu: "Hauptmenü",
     type_to_search: "Zum Suchen tippen",

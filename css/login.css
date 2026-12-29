@@ -4,8 +4,8 @@
 
   One of the feature files split out of custom.css - see the @import block in
   custom.css for the full direction. Only LOGIN-specific selectors live here (#login*,
-  .remember-row, and the .glass-card .glass-input/.auth-tab/.back-link/.domoticz-link/.passkey-*
-  form rules). The shared .glass-card BASE rule and the About-page .section-title/.version-badge/
+  .remember-row, the .glass-card .glass-input/.auth-tab/.back-link/.domoticz-link/.passkey-*
+  form rules, the `#canvas-login ~ .glass-container` login-view rules and .dz-login-credit). The shared .glass-card BASE rule and the About-page .section-title/.version-badge/
   .info-value/.donation-text stay in custom.css because they are shared with the About page, not
   login - they belong to a future about/glass-primitives file, not here. Safe to relocate earlier
   in the cascade: every selector here is login-only (verified) and the .glass-card descendant
@@ -114,9 +114,9 @@
     box-shadow: var(--dz-btn-shadow);
 }
 
-/* New Domoticz login page (glass-themed redesign) - Machinon-flat.
-   Keep the white .glass-card + dark canvas + blue .btn-modern; fix the light-on-glass
-   elements to Machinon's palette. .glass-input is used only on login/2FA, so scoping the
+/* New Domoticz login page (glass-themed redesign) - Machinon-flat: the card, inputs and
+   .btn-modern in the scheme's tokens on the page background (canvas hidden below), core's
+   light-on-glass elements recoloured to Machinon's palette. .glass-input is used only on login/2FA, so scoping the
    overrides under .glass-card is safe and does not affect other pages. Colours via --dz-*. */
 .remember-row {
     color: var(--dz-body-text) !important;
@@ -178,3 +178,69 @@
     color: var(--dz-accent-color);
     filter: brightness(0.85);
 }
+
+/* Login page on the theme's own page background. Core paints an animated particle canvas
+   behind the card (#canvas-login, fixed, z-index -1); hidden, the body's --dz-body-bg shows,
+   so the login follows every scheme like the rest of the app. The canvas is a sibling of
+   .glass-container only on the login view, which makes `#canvas-login ~ .glass-container`
+   the login-only hook: the About and Restore pages use .glass-card too. */
+#canvas-login {
+    display: none;
+}
+
+#canvas-login ~ .glass-container .glass-card {
+    box-shadow: var(--dz-elev-card);
+}
+
+/* One column: css/search.css caps every text input at 250px, which left the fields narrower
+   than the 380px form; core's .btn-modern margin pushed the full-width button 8px off it. */
+#canvas-login ~ .glass-container .glass-input {
+    max-width: none;
+}
+
+#canvas-login ~ .glass-container .btn-modern {
+    margin: 8px 0 0;
+}
+
+/* Remember me: the theme's checkbox (css/search.css) is a 14px box with an 8px square inset
+   2px, so core's 16px size left the ticked square off-centre; its margin-right also doubled
+   the row's own gap to the label. */
+#canvas-login ~ .glass-container .remember-row input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--dz-accent-color);
+}
+
+/* Heading on the type scale (DESIGN.md: display, "login heading"), without core's 3px tracking
+   and blue glow, which were drawn for white text on the dark canvas. */
+#canvas-login ~ .glass-container .login-title {
+    color: var(--dz-body-text);
+    font-size: var(--dz-text-display);
+    font-weight: var(--dz-weight-semibold);
+    letter-spacing: 0;
+    text-shadow: none;
+}
+
+/* "styled by machinon" credit under the title (src/js/page.js dzLoginCredit): the wordmark in
+   its two-tone off-header treatment, text in the body colour and the mark in the accent, the
+   ring cut out in the card colour. Pulled up into the title's bottom margin so the pair reads
+   as one heading block. */
+.dz-login-credit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: -2px 0 20px;
+    color: var(--secondary-text-color);
+    font-size: var(--dz-text-xs);
+}
+
+.dz-login-credit svg {
+    width: 70px;
+    height: auto;
+}
+
+.dz-login-credit .lg-text { fill: var(--dz-body-text); }
+.dz-login-credit .lg-mark { fill: var(--dz-accent-color); }
+.dz-login-credit .lg-ring { stroke: var(--dz-widget-bg); }
