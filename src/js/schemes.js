@@ -474,9 +474,25 @@ var DZ_SCHEME_SWATCH_KEYS = ["background", "item", "main_color", "main_text"];
    mirror the dz-tokens.css / dark.css token defaults (dz-scheme-picker.js on
    the rig pins this copy to the computed tokens). */
 var DZ_MACHINON_SWATCHES = {
-    light: { background: "#f4f8fc", item: "#ffffff", main_color: "#396d9e", main_text: "#1b2b3a" },
-    dark:  { background: "#0f1620", item: "#18202b", main_color: "#98ccfd", main_text: "#dce6f0" }
+    light: { background: "#f4f8fc", navbar: "#e9f2fb", item: "#ffffff", main_color: "#396d9e",
+             main_text: "#1b2b3a", alt_text: "#3e5568", disabled: "#8ca0b3" },
+    dark:  { background: "#0f1620", navbar: "#0a0f16", item: "#18202b", main_color: "#98ccfd",
+             main_text: "#dce6f0", alt_text: "#9db2c6", disabled: "#5e7183" }
 };
+
+/* The colours to SHOW for a set of custom colours. A colour nobody set yet is
+   stored as "", and the painter (scheme.js applyCustomColorScheme) then leaves
+   the base's own colour in place, so the previews and the editor show that one.
+   Display only: the saved set stays as it is, so an unset colour keeps
+   following its base. */
+function dzColorsWithBase(colors, base) {
+    var shown = Object.assign({}, colors);
+    var fallback = base === "dark" ? DZ_MACHINON_SWATCHES.dark : DZ_MACHINON_SWATCHES.light;
+    DZ_COLOR_SCHEME_FIELDS.forEach(function (f) {
+        if (!shown[f.field]) { shown[f.field] = fallback[f.field]; }
+    });
+    return shown;
+}
 
 var DZ_SCHEME_MODE_ORDER = ["light", "dark", "auto"];
 
@@ -523,7 +539,7 @@ function dzSchemeCardModel(fam, schemes, userSchemes, customColors) {
     } else if (fam.kind === "legacy") {
         card.name = fam.presetName;
         var legacy = presets.filter(function (p) { return p.pair === undefined; })[0];
-        card.light = legacy ? legacy.colors : null;
+        card.light = legacy ? dzColorsWithBase(legacy.colors, legacy.base) : null;
     } else {
         card.name = fam.presetName;
         var pairId = fam.id.substring("user-pair:".length);
@@ -601,7 +617,13 @@ function dzSchemePickerData() {
 function dzArmSchemePicker() {
     if (dzSchemePickerArmed) { return; }
     dzSchemePickerArmed = true;
-    document.addEventListener("dz:colormode", function () { dzUpdateSchemePickers(); });
+    document.addEventListener("dz:colormode", function () {
+        dzUpdateSchemePickers();
+        /* A mode switch can save the other member of the pair, whose colours the
+           locked fields show. Custom has one version, and a sync would repaint
+           the panel its owner may be working in. */
+        if (theme.scheme !== "custom" && typeof dzHubSyncSchemeSwatches === "function") { dzHubSyncSchemeSwatches(); }
+    });
     try {
         var mq = window.matchMedia ? window.matchMedia(DZ_DEVICE_DARK_QUERY) : null;
         if (mq && mq.addEventListener) {
@@ -623,7 +645,8 @@ function renderSchemePicker() {
     dzSchemePickerDataKey = dzSchemePickerData();
     loadBuiltinSchemes().then(function (schemes) {
         var cards = dzSchemeFamilies(theme.user_schemes).map(function (fam) {
-            return dzSchemeCardModel(fam, schemes, theme.user_schemes, theme.color_scheme);
+            return dzSchemeCardModel(fam, schemes, theme.user_schemes,
+                                     dzColorsWithBase(theme.color_scheme, theme.scheme_base));
         });
         dzSchemePickerContainers().forEach(function (container) {
             dzBuildSchemePicker(container, cards);
@@ -830,7 +853,7 @@ function dzUpdateSchemePicker(container, state) {
         });
         /* Custom previews the live colours, which a pick rewrites. */
         if (el.getAttribute("data-family") === "custom") {
-            var cs = theme.color_scheme || {};
+            var cs = dzColorsWithBase(theme.color_scheme, theme.scheme_base);
             Array.prototype.forEach.call(el.querySelectorAll(".swatches span"), function (sw, i) {
                 var value = cs[DZ_SCHEME_SWATCH_KEYS[i]];
                 sw.style.backgroundColor = typeof value === "string" ? value : "";

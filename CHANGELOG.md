@@ -4,6 +4,8 @@ User-visible changes to the Machinon theme. New entries go under Unreleased as o
 
 ## [Unreleased]
 
+- In the Theme Hub, the Custom card and its seven colour fields show the standard Machinon colours until you set your own, instead of a blank card and black fields
+
 ## [2.14.0] - 2026-12-29
 
 - A search carried over from another page now filters the Dynamic Dashboard too, and the Dynamic Dashboard says so when nothing matches

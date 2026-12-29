@@ -1503,7 +1503,8 @@ test("Machinon's card colours mirror the base token defaults", () => {
     const tokens = readFileSync("dz-tokens.css", "utf8");
     const dark = readFileSync("dark.css", "utf8");
     const pick = (css, name) => (css.match(new RegExp("^\\s*" + name + ":\\s*(#[0-9a-fA-F]{6})", "m")) || [])[1];
-    const want = { background: "--dz-body-bg", item: "--dz-widget-bg", main_color: "--dz-accent-color", main_text: "--dz-body-text" };
+    const want = { background: "--dz-body-bg", item: "--dz-widget-bg", main_color: "--dz-accent-color", main_text: "--dz-body-text",
+                   navbar: "--dz-nav-bg", alt_text: "--secondary-text-color", disabled: "--dz-status-disabled" };
     for (const [key, token] of Object.entries(want)) {
         assert.equal(cm.DZ_MACHINON_SWATCHES.light[key].toLowerCase(), (pick(tokens, token) || "").toLowerCase(), "light " + key);
         assert.equal(cm.DZ_MACHINON_SWATCHES.dark[key].toLowerCase(), (pick(dark, token) || "").toLowerCase(), "dark " + key);
@@ -1787,4 +1788,29 @@ test("account early paint: a stored account the runtime rule refuses paints noth
         assert.equal(page.props.size, 0, pointer);
         assert.equal(tr.dzAccountSuffix(pointer), null, pointer);
     }
+});
+
+test("colours nobody set yet show as the base palette Custom paints", () => {
+    const empty = { background: "", main_color: "", navbar: "", item: "", main_text: "", alt_text: "", disabled: "" };
+    const plain = (o) => JSON.parse(JSON.stringify(o));
+    assert.deepEqual(plain(cm.dzColorsWithBase(empty, "light")), plain(cm.DZ_MACHINON_SWATCHES.light));
+    assert.deepEqual(plain(cm.dzColorsWithBase(empty, "dark")), plain(cm.DZ_MACHINON_SWATCHES.dark));
+    /* No scheme_base yet: the painter puts custom colours on the light base. */
+    assert.deepEqual(plain(cm.dzColorsWithBase(undefined, undefined)), plain(cm.DZ_MACHINON_SWATCHES.light));
+    /* A colour the user did set always wins, and the saved object is left alone. */
+    const mine = { ...empty, main_color: "#ff0000", error: "#aa0000" };
+    const shown = cm.dzColorsWithBase(mine, "dark");
+    assert.equal(shown.main_color, "#ff0000");
+    assert.equal(shown.error, "#aa0000");
+    assert.equal(shown.item, cm.DZ_MACHINON_SWATCHES.dark.item);
+    assert.equal(mine.item, "");
+    for (const { field } of cm.DZ_COLOR_SCHEME_FIELDS) { assert.ok(shown[field], field); }
+});
+
+test("a preset saved from unset colours previews its base", () => {
+    const users = [{ name: "Mine", base: "dark", colors: { background: "", item: "", main_color: "#ff0000", main_text: "" } }];
+    const fam = cm.dzSchemeFamilies(users).find((f) => f.kind === "legacy");
+    const card = cm.dzSchemeCardModel(fam, {}, users, null);
+    assert.equal(card.light.main_color, "#ff0000");
+    assert.equal(card.light.background, cm.DZ_MACHINON_SWATCHES.dark.background);
 });
